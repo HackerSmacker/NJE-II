@@ -396,7 +396,7 @@ init_lines_data_base()
 /*
  | Log the string, and then abort.
  */
-volatile void
+void
 bug_check(string)
 const char	*string;
 {

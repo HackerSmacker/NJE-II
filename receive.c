@@ -401,7 +401,7 @@ dump_file(path,outpath,binary,dumpstyle,debugdump)
 
 }
 
-volatile void
+void
 bug_check(string)
 char const      *string;
 {

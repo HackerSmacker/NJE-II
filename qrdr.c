@@ -417,7 +417,7 @@ dump_header(path,dirpath,mtime)
 	return 0;
 }
 
-volatile void
+void
 bug_check(str)
      char const *str;
 {
