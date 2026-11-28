@@ -71,7 +71,7 @@ main(argc,argv)
 	char *internet;
 	char *netsoft;
 	int i;
-	int outfmt;
+	int outfmt = 0;
 	char *smailtail = "";
 
 	node = (char*)strrchr(argv[0],'/');
