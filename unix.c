@@ -122,15 +122,12 @@ init_command_mailbox()
 	if (*COMMAND_MAILBOX == 'F' ||
 	    *COMMAND_MAILBOX == 'f') {
 
-	  char *s;
 	  int rc;
 
 	  if (*socknam != '/') {
 	    unlink(socknam);
 	    rc = mkfifo(socknam,S_IFIFO|0660);
-	    *s = 0;
 	    if (rc==0 && stat(socknam,&dstat) == 0) {
-	      *s = '/';
 	      chown(socknam,0,dstat.st_gid);
 	      chmod(socknam,0660);
 	    } else {
