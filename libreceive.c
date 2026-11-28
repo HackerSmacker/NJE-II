@@ -19,6 +19,7 @@
 #include "clientutils.h"
 #include "ndlib.h"
 #include <utime.h>
+#include <time.h>
 
 /* char LOCAL_NAME   [10];
    char BITNET_QUEUE [80];
@@ -70,9 +71,23 @@ char *fmt;
 int index;
 u_int32 *timep;
 {
-  eprintf(fmt,index);
-  // FIXME: Actually print the time instead of a placeholder.
-  eprintf("<IBM TIME>\n");
+	time_t t;
+	struct tm *tp;
+	char buf[40];
+
+	eprintf(fmt,index);
+	if (ntohl(timep[0]) == 0) {
+		eprintf("(not set)\n");
+		return;
+	}
+	t = ibmtime2unixtime(timep);
+	tp = localtime(&t);
+	if (tp == NULL) {
+		eprintf("(invalid time)\n");
+		return;
+	}
+	strftime(buf, sizeof(buf), "%D %T %Z", tp);
+	eprintf("%s\n", buf);
 }
 
 void

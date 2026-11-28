@@ -39,7 +39,7 @@ SRC= bcb_crc.c bmail.c file_queue.c headers.c io.c main.c \
 	unix_files.c sendfile.c bitsend.c read_config.c qrdr.c bitcat.c \
 	ndparse.c libndparse.c libreceive.c receive.c mailify.c \
 	mailify.sh clientutils.h sysin.sh version.sh unix_msgs.c \
-	bintree.c nje_fopen.c sysnerr.c maxlines.c
+	bintree.c nje_fopen.c sysnerr.c maxlines.c ibmtime.c
 HDR=consts.h ebcdic.h headers.h site_consts.h unix_msgs.h
 OBJ=file_queue.o headers.o io.o main.o \
 	nmr.o nmr_unix.o protocol.o read_config.o recv_file.o send.o \
@@ -52,7 +52,7 @@ OBJmain= main.o headers.o unix.o file_queue.o read_config.o \
 	util.o protocol.o send_file.o recv_file.o logger.o \
 	unix_brdcst.o unix_files.o gone_server.o detach.o \
 	libustr.o liblstr.o unix_msgs.o rscsacct.o version.o \
-	nmr_unix.o bintree.o nje_fopen.o sysnerr.o maxlines.o
+	nmr_unix.o bintree.o nje_fopen.o sysnerr.o maxlines.o ibmtime.o
 CLIENTLIBobj=		\
 	clientlib.a(libndparse.o)	clientlib.a(libdondata.o)  \
 	clientlib.a(libetbl.o)		clientlib.a(libsendcmd.o)  \
@@ -64,7 +64,8 @@ CLIENTLIBobj=		\
 	clientlib.a(libustr.o)		clientlib.a(liblstr.o)	   \
 	clientlib.a(logger.o)		clientlib.a(libstrsave.o)  \
 	clientlib.a(nje_fopen.o)	clientlib.a(libmcuserid.o) \
-	clientlib.a(sysnerr.o)		clientlib.a(maxlines.o)
+	clientlib.a(sysnerr.o)		clientlib.a(maxlines.o) \
+	clientlib.a(ibmtime.o)
 OBJbmail=bmail.o clientlib.a
 OBJsend=send.o clientlib.a
 OBJsendfile=sendfile.o clientlib.a
@@ -343,6 +344,8 @@ clientlib.a(liburead.o):	liburead.c		clientutils.h prototypes.h
 clientlib.a(libuwrite.o):	libuwrite.c		clientutils.h prototypes.h
 clientlib.a(libstrsave.o):	libstrsave.c	clientutils.h prototypes.h
 clientlib.a(libmcuserid.o):	libmcuserid.c	clientutils.h prototypes.h
+clientlib.a(ibmtime.o):	ibmtime.c	consts.h prototypes.h
+ibmtime.o:	ibmtime.c consts.h prototypes.h
 
 clientlib.a(liblstr.o):	liblstr.c clientutils.h
 	$(CC) -c $(CFLAGS) $<
