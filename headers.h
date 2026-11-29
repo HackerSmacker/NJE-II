@@ -332,4 +332,4 @@ struct	NMR_MESSAGE {		/* Message */
 			MODIFIER = 0x00 -> user-section
 */
 
-#pragma pack(4)
+#pragma pack()

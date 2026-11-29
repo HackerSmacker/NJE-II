@@ -10,27 +10,27 @@ CDEFS=-DUSG -DNBCONNECT -DNBSTREAM -DUSE_XMIT_QUEUE -DUNIX -DHAS_PUTENV \
 	-DVMNET_IP_PORT=175
 
 # Compiler options:
-CC=gcc
-CPP=gcc -E
-CFLAGS=-g $(CDEFS)
-RANLIB=ranlib
-INSTALL=install
+CC?=gcc
+CPP?=gcc -E
+CFLAGS?=-g $(CDEFS) -Wall -Wextra
+RANLIB?=ranlib
+INSTALL?=install
 
 # Some systems require these:
 #LIBS=-lsocket -lnsl
 
 # chgrp group name:
-NJEGRP=nje
+NJEGRP?=nje
 # Name for the send program (sometimes send is already in use):
-SEND=tell
-PRINT=njeprint
+SEND?=tell
+PRINT?=njeprint
 
 # Install locations.
-PREFIXDIR=/usr/local/nje
-MANDIR=${PREFIXDIR}/man
-LIBDIR=${PREFIXDIR}/lib
-BINDIR=${PREFIXDIR}/bin
-ETCDIR=${PREFIXDIR}/etc
+PREFIX?=/usr/local/nje
+MANDIR?=${PREFIX}/man
+LIBDIR?=${PREFIX}/lib
+BINDIR?=${PREFIX}/bin
+ETCDIR?=${PREFIX}/etc
 
 SRC= bcb_crc.c bmail.c file_queue.c headers.c io.c main.c \
 	nmr.c protocol.c read_config.c recv_file.c send.c \
@@ -39,7 +39,7 @@ SRC= bcb_crc.c bmail.c file_queue.c headers.c io.c main.c \
 	unix_files.c sendfile.c bitsend.c read_config.c qrdr.c bitcat.c \
 	ndparse.c libndparse.c libreceive.c receive.c mailify.c \
 	mailify.sh clientutils.h sysin.sh version.sh unix_msgs.c \
-	bintree.c nje_fopen.c sysnerr.c maxlines.c
+	bintree.c nje_fopen.c sysnerr.c maxlines.c ibmtime.c
 HDR=consts.h ebcdic.h headers.h site_consts.h unix_msgs.h
 OBJ=file_queue.o headers.o io.o main.o \
 	nmr.o nmr_unix.o protocol.o read_config.o recv_file.o send.o \
@@ -52,7 +52,7 @@ OBJmain= main.o headers.o unix.o file_queue.o read_config.o \
 	util.o protocol.o send_file.o recv_file.o logger.o \
 	unix_brdcst.o unix_files.o gone_server.o detach.o \
 	libustr.o liblstr.o unix_msgs.o rscsacct.o version.o \
-	nmr_unix.o bintree.o nje_fopen.o sysnerr.o maxlines.o
+	nmr_unix.o bintree.o nje_fopen.o sysnerr.o maxlines.o ibmtime.o
 CLIENTLIBobj=		\
 	clientlib.a(libndparse.o)	clientlib.a(libdondata.o)  \
 	clientlib.a(libetbl.o)		clientlib.a(libsendcmd.o)  \
@@ -64,7 +64,8 @@ CLIENTLIBobj=		\
 	clientlib.a(libustr.o)		clientlib.a(liblstr.o)	   \
 	clientlib.a(logger.o)		clientlib.a(libstrsave.o)  \
 	clientlib.a(nje_fopen.o)	clientlib.a(libmcuserid.o) \
-	clientlib.a(sysnerr.o)		clientlib.a(maxlines.o)
+	clientlib.a(sysnerr.o)		clientlib.a(maxlines.o) \
+	clientlib.a(ibmtime.o)
 OBJbmail=bmail.o clientlib.a
 OBJsend=send.o clientlib.a
 OBJsendfile=sendfile.o clientlib.a
@@ -139,14 +140,14 @@ routeinstall: nje.route
 install:
 	@echo "Installing everything."
 	@echo "Must propably be root for this also."
-	-mkdir ${PREFIXDIR}
-	-mkdir ${BINDIR}
-	-mkdir ${BINDIR}
-	-mkdir ${MANDIR}
-	-mkdir ${ETCDIR}
-	-mkdir ${LIBDIR}
-	-mkdir -p ${PREFIXDIR}/var/spool/bitnet
-	-mkdir -p ${PREFIXDIR}/var/log
+	-mkdir -p ${PREFIX}
+	-mkdir -p ${BINDIR}
+	-mkdir -p ${BINDIR}
+	-mkdir -p ${MANDIR}
+	-mkdir -p ${ETCDIR}
+	-mkdir -p ${LIBDIR}
+	-mkdir -p ${PREFIX}/var/spool/bitnet
+	-mkdir -p ${PREFIX}/var/log
 	$(INSTALL) -s -m 755 njed ${BINDIR}/njed.x
 	mv ${BINDIR}/njed.x ${BINDIR}/njed
 	$(INSTALL) -s -m 755 bitsend ${BINDIR}
@@ -192,11 +193,11 @@ install:
 
 install_nouid:
 	@echo "Installing everything."
-	-mkdir ${PREFIXDIR}
-	-mkdir ${BINDIR}
-	-mkdir ${MANDIR}
-	-mkdir ${ETCDIR}
-	-mkdir ${LIBDIR}
+	-mkdir -p ${PREFIX}
+	-mkdir -p ${BINDIR}
+	-mkdir -p ${MANDIR}
+	-mkdir -p ${ETCDIR}
+	-mkdir -p ${LIBDIR}
 	cp njed ${BINDIR}/njed
 	cp bitsend ${BINDIR}
 	cp qrdr ${BINDIR}
@@ -343,6 +344,8 @@ clientlib.a(liburead.o):	liburead.c		clientutils.h prototypes.h
 clientlib.a(libuwrite.o):	libuwrite.c		clientutils.h prototypes.h
 clientlib.a(libstrsave.o):	libstrsave.c	clientutils.h prototypes.h
 clientlib.a(libmcuserid.o):	libmcuserid.c	clientutils.h prototypes.h
+clientlib.a(ibmtime.o):	ibmtime.c	consts.h prototypes.h
+ibmtime.o:	ibmtime.c consts.h prototypes.h
 
 clientlib.a(liblstr.o):	liblstr.c clientutils.h
 	$(CC) -c $(CFLAGS) $<

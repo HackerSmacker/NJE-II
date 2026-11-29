@@ -182,7 +182,7 @@ char	*argv[];
 	  sprintf(NjeFrom, "%.8s@%.8s", origuser, LOCAL_NAME);
 	else
 	  strncpy(NjeFrom, From, 19);
-	NjeFrom[20] = 0;
+	NjeFrom[19] = 0;
 	fprintf(fd, "FRM: %-17.17s\n", NjeFrom);
 	fprintf(fd, "FMT: BINARY\nTYP: MAIL\nEXT: MAIL\nCLS: M\nFOR: QUMAIL\n");
 	if (Bsmtp || ForcedMailer)

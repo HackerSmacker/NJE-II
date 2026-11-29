@@ -269,7 +269,7 @@ extern void	can_shut_down __(( void ));
 extern void	logger    __((int lvl, ...));
 extern void	trace __(( const void *ptr, const int n, const int lvl ));
 extern char    *local_time __(( void ));
-extern volatile void  bug_check __(( const char *text ));
+extern void     bug_check __(( const char *text ));
 
 /* read_configuration.c */
 extern int	read_configuration __(( void ));
@@ -304,10 +304,12 @@ extern void	delete_file __(( const int Index, const int Stream, const int direct
 extern int	close_file __(( const int Index, const int Stream, const int direction ));
 extern char    *rename_file __(( struct FILE_PARAMS *FileParams, const int flag, const int direction));
 extern int	get_file_size __(( const char *FileName ));
-extern void	ibm_time __(( u_int32 *QuadWord ));
-extern time_t	ibmtime2unixtime __(( const u_int32 *QuadWord ));
 extern int	make_dirs __(( char *path ));
 extern void	read_ebcasc_table __(( char *filepath ));
+
+/* ibmtime.c */
+extern void	ibm_time __(( u_int32 *QuadWord ));
+extern time_t	ibmtime2unixtime __(( const u_int32 *QuadWord ));
 
 /* unix_tcp.c -shrunk*/
 extern void	init_active_tcp_connection __(( const int Index, const int finalize ));

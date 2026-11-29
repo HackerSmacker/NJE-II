@@ -140,7 +140,7 @@ INTERNAL struct	SIGNON	ResponseSignon = {
 		0xffffffff, 0,
 		0,		/* Buffer size */
 		"", "",		/* Passwrods */
-		0
+		0, 0		/* Features are none... */
 	};
 
 void

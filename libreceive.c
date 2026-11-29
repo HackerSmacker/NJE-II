@@ -19,6 +19,7 @@
 #include "clientutils.h"
 #include "ndlib.h"
 #include <utime.h>
+#include <time.h>
 
 /* char LOCAL_NAME   [10];
    char BITNET_QUEUE [80];
@@ -63,20 +64,30 @@ extern FILE *fopen();
 	} \
 }
 
-void eprintf(fmt,a1,a2,a3,a4,a5,a6,a7,a8,a9)
-char *fmt;
-long a1,a2,a3,a4,a5,a6,a7,a8,a9;
-{
-  fprintf(stderr,fmt,a1,a2,a3,a4,a5,a6,a7,a8,a9);
-}
+#define eprintf(...) fprintf (stderr, __VA_ARGS__)
 
 void etprintf(fmt,index,timep)
 char *fmt;
 int index;
 u_int32 *timep;
 {
-  eprintf(fmt,index);
-  eprintf("<IBM TIME>\n");
+	time_t t;
+	struct tm *tp;
+	char buf[40];
+
+	eprintf(fmt,index);
+	if (ntohl(timep[0]) == 0) {
+		eprintf("(not set)\n");
+		return;
+	}
+	t = ibmtime2unixtime(timep);
+	tp = localtime(&t);
+	if (tp == NULL) {
+		eprintf("(invalid time)\n");
+		return;
+	}
+	strftime(buf, sizeof(buf), "%D %T %Z", tp);
+	eprintf("%s\n", buf);
 }
 
 void
@@ -257,8 +268,8 @@ int len;
 	eprintf ("   7:1  MODIFIER = X'%02X'\n",NJT->MODIFIER);
 	eprintf ("   8:1  NJTGFLG1 = X'%02X'\n",NJT->NJTGFLG1);
 	eprintf ("   9:1  NJTGXCLS = A'%c'\n",EBCDIC_ASCII[NJT->NJTGXCLS]);
-	etprintf("  12:8  NJTGSTRT = ",NJT->NJTGSTRT);
-	etprintf("  20:8  NJTGSTOP = ",NJT->NJTGSTOP);
+	etprintf("  12:8  NJTGSTRT = ",0,NJT->NJTGSTRT);
+	etprintf("  20:8  NJTGSTOP = ",0,NJT->NJTGSTOP);
 	eprintf ("  28:4  NJTGACPU = D'%d'\n",ntohl(NJT->NJTGACPU));
 	eprintf ("  32:4  NJTGALIN = D'%d'\n",ntohl(NJT->NJTGALIN));
 	eprintf ("  36:4  NJTGCARD = D'%d'\n",ntohl(NJT->NJTGCARD));

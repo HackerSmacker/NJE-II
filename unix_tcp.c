@@ -46,8 +46,6 @@ int		PassiveSocketChannel = -1,	/* On which we listen */
 		PassiveReadChannel = -1;   /* On which we wait for an initial
 					      VMnet control record */
 
-static u_int32	get_host_ip_address();
-
 extern int	errno;
 #ifdef __gnu_linux__
 extern const int sys_nerr;
@@ -85,6 +83,32 @@ int sock, on;
 #endif
 #endif
 }
+
+
+/*
+ | Get the other host's IP address using name-server routines.
+ */
+static u_int32	/* RETURNED IN NETWORK ORDER! */
+get_host_ip_address(Index, HostName)
+const int Index;
+const char *HostName;	/* Name or 4 dotted numbers */
+{
+	u_int32	address;
+	struct hostent *hent;
+
+	if ((address = inet_addr(HostName)) != 0xFFFFFFFFUL)
+	  return address;
+
+	errno = 0;
+	while (NULL == (hent = gethostbyname(HostName))) {
+	  logger(1, "UNIX_TCP: Line %s: Can't resolve '%s', error: %s\n",
+		 IoLines[Index].HostName, HostName, PRINT_ERRNO);
+	  return -1;
+	}
+	memcpy( &address,hent->h_addr,4 );
+	return address;
+}
+
 
 /*
  | Create a local socket.
@@ -1153,33 +1177,6 @@ int	Index;
 	/* Re-start the channel. */
 	IoLines[Index].state = RETRYING;
 }
-
-
-/*
- | Get the other host's IP address using name-server routines.
- */
-static u_int32	/* RETURNED IN NETWORK ORDER! */
-get_host_ip_address(Index, HostName)
-const int Index;
-const char *HostName;	/* Name or 4 dotted numbers */
-{
-	u_int32	address;
-	struct hostent *hent;
-	extern struct	hostent *gethostbyname();
-
-	if ((address = inet_addr(HostName)) != 0xFFFFFFFFUL)
-	  return address;
-
-	errno = 0;
-	while (NULL == (hent = gethostbyname(HostName))) {
-	  logger(1, "UNIX_TCP: Line %s: Can't resolve '%s', error: %s\n",
-		 IoLines[Index].HostName, HostName, PRINT_ERRNO);
-	  return -1;
-	}
-	memcpy( &address,hent->h_addr,4 );
-	return address;
-}
-
 
 
 /*
