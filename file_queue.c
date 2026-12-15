@@ -282,7 +282,7 @@ init_files_queue (void)
 static void 
 submit_file (const int fd, const char *FileName, int FileSize)
 {
-	unsigned char	line[LINESIZE];
+	char	line[LINESIZE];
 	long	size;
 
 	FileSize /= 512; /* receiver multiplies it again.. */

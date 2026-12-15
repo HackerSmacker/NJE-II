@@ -850,7 +850,7 @@ parse_file_queue (const int fd)
 	  if (rc == size) {
 	    FileSize = ((line[1] << 8) + line[2]) * 512;
 logger(1,"parse_file_queuer(): Queue file \"%s\" siz=%d\n",line+3,FileSize);
-	    queue_file(line+3, FileSize, NULL, NULL);
+	    queue_file((char *)line+3, FileSize, NULL, NULL);
 	  } else {
 	    logger(1,"parse_file_queue(): rc != size on nread()\n");
 	  }
@@ -893,7 +893,8 @@ parse_op_command (int *CommandSocket)
 	  bug_check("UNIX: CMDMAILBOX has accepted SOCKET mode without AF_UNIX!\n");
 #else
 
-	  int	NewSock, i;
+	  int	NewSock;
+	  socklen_t	i;
 	  struct  sockaddr_un  cli_addr;
 	  
 	  i = sizeof(cli_addr);	
@@ -1592,7 +1593,7 @@ void
 read_ebcasc_table (char *filepath)
 {
 	int fd;
-	static unsigned char ebuf[8+512+10];
+	static char ebuf[8+512+10];
 	int rc;
 
 	if (!*filepath) return;

@@ -674,7 +674,7 @@ dump_file (char const *path, char const *outpath, int binary, const int dumpstyl
 	}
 
 	if (debugdump) {
-	  debug_headers("\0\0\0\0\0\0\0\0",8);
+	  debug_headers((const unsigned char *)"\0\0\0\0\0\0\0\0",8);
 	  printf("\n%d records.\n",recs);
 	}
 

@@ -1260,9 +1260,9 @@ debug_rescan_queue (const char *UserName, const char opt)
  | Parse the command line received via the command mailbox/socket.
  */
 void 
-parse_operator_command (unsigned char *line, const int length)
+parse_operator_command (char *line, const int length)
 {
-	unsigned char	Faddress[SHORTLINE],	/* Sender for NMR messages */
+	char		Faddress[SHORTLINE],	/* Sender for NMR messages */
 			Taddress[SHORTLINE];	/* Receiver for NMR */
 	int	i = 0;
 
@@ -1315,7 +1315,7 @@ parse_operator_command (unsigned char *line, const int length)
 	      break;
 	  case CMD_QUEUE_FILE: 
 	      /* Compute the file's size in bytes: */
-	      i = ((line[1] << 8) + (line[2])) * 512;
+	      i = (((unsigned char)line[1] << 8) + (unsigned char)line[2]) * 512;
 	      queue_file(&line[3], i, NULL, NULL);
 	      break;
 	  case CMD_SEND_MESSAGE:	/* Get the parameters */
@@ -1343,16 +1343,16 @@ parse_operator_command (unsigned char *line, const int length)
 		  strcpy(&Taddress[i], LOCAL_NAME);
 		}
 		send_nmr(Faddress, Taddress,
-			 &line[line[1]], strlen(&line[line[1]]),
+			 &line[(unsigned char)line[1]], strlen(&line[(unsigned char)line[1]]),
 			 ASCII, CMD_MSG);
 	      }
 	      else
 		send_nmr(Faddress, Taddress,
-			 &line[line[1]], strlen(&line[line[1]]),
+			 &line[(unsigned char)line[1]], strlen(&line[(unsigned char)line[1]]),
 			 ASCII, CMD_CMD);
 	      break;
 	  case CMD_START_LINE:
-	      i = line[1];
+	      i = (unsigned char)line[1];
 	      if ((i >= 0) && (i < MAX_LINES) &&
 		 IoLines[i].HostName[0] != 0)
 		restart_line(i);

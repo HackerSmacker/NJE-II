@@ -86,7 +86,7 @@ punch_buffered (struct puncher *PUNCH, void *TempLine, int size, int flushflg)
  |     InputType = Do we have to use InputParam or InputString?
  */
 static int 
-insert_text_unit (int InputKey, int InputParameter, unsigned char *InputString, int InputSize, int InputType, unsigned char *OutputLine)
+insert_text_unit (int InputKey, int InputParameter, char *InputString, int InputSize, int InputType, char *OutputLine)
 {
 	int	size, i, j;
 	unsigned char	TextUnits[3][80];

@@ -478,8 +478,8 @@ struct	QUEUE {
 	struct	QUEUE	*next;		/* Next queue item	*/
 	int	FileSize;		/* File size in blocks	*/
 	int	state;			/* 0: waiting, >0: sending, <0: hold */
-	unsigned char	FileName[LINESIZE];	/* File name	*/
-	unsigned char	ToAddr[20];		/* Destination node */
+	char	FileName[LINESIZE];	/* File name	*/
+	char	ToAddr[20];		/* Destination node */
 	u_int32	hash;			/* For quick comparing.. */
 	struct QUEUE *hashnext;
 	int	altline;	/* Mark which line is primary route,
@@ -503,7 +503,7 @@ struct	FILE_PARAMS {
 			FileSize;	/* File size in bytes		*/
 	TIMETYPE	XmitStartTime,	/* For speed determination	*/
 			RecvStartTime;	/* In and outbound...		*/
-	size_t		NJHtime;	/* Arrived file's NJH time	*/
+	time_t		NJHtime;	/* Arrived file's NJH time	*/
 	struct	QUEUE	*FileEntry;	/* Current file's queue ptr	*/
 	struct stat	FileStats;	/* standard (UNIX) file params	*/
 	char	SpoolFileName[LINESIZE],/* Spool file name		*/

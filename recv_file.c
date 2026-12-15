@@ -333,7 +333,7 @@ finish_file (
     int SYSIN
 )
 {
-	unsigned char	OutputLine[LINESIZE], MessageSender[20];
+	char		OutputLine[LINESIZE], MessageSender[20];
 	char		*FileName;
 	char		*p;
 	TIMETYPE	dt;
@@ -477,7 +477,7 @@ static int
 parse_headers (const int Index, const int Stream, const int WriteIt)
 {
 	int	i, size;
-	unsigned char	*p,
+	char		*p,
 			Afield[20];	/* Used when translating
 					   fields to ASCII */
 	struct	JOB_HEADER	*NJHp;
@@ -790,14 +790,14 @@ parse_headers (const int Index, const int Stream, const int WriteIt)
 	if (FileParams->tag[0] == 0 /* No tag present.. */) {
 	  strcpy(Afield,FileParams->From);
 	  /* Pick the userid and node separate.. */
-	  if ((p = (unsigned char *)strchr(Afield,'@')) != NULL) *p++ = 0;
+	  if ((p = strchr(Afield,'@')) != NULL) *p++ = 0;
 	  else p = Afield;
 	  sprintf(FileParams->tag,"FILE (%04ld) ORIGIN %-8s %-8s",
 		  FileParams->FileId, p, Afield);
 /*XX:??*/
 	  if (FileParams->NJHtime != 0) {
 	    struct tm *tm_var = localtime(&FileParams->NJHtime);
-	    p = (unsigned char *)(FileParams->tag + strlen(FileParams->tag));
+	    p = FileParams->tag + strlen(FileParams->tag);
 	    strftime(p,sizeof(FileParams->tag)-1-strlen(FileParams->tag),
 		     "  %D %T %Z",tm_var);
 	  }

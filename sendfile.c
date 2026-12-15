@@ -72,7 +72,7 @@ usage (char *explain)
 int 
 main (int argc, char *argv[])
 {
-	unsigned char	From[LSIZE], To[LSIZE], 
+	char		From[LSIZE], To[LSIZE], 
 			fname[20], ftype[20], Forms[9], Dist[9], FrUser[9];
 	char	FileName[LSIZE], tFileName[LSIZE];
 	char	FileClass = 0;
@@ -81,7 +81,7 @@ main (int argc, char *argv[])
 	int	len, i;
 	unsigned char	ebcdicline[132+2+3];
 	unsigned char	outbuf[150];
-	unsigned char	line[1000], *p;
+	char		line[1000], *p;
 	FILE	*fd, *infile;
 	int	rawpun = 0;
 	int	asaform = 0;
@@ -515,7 +515,7 @@ fprintf(stderr," figuring source file,  *argv='%s'\n",*argv);
 	      ebcdicline[3] = maxlen-1;
 	    else
 	      ebcdicline[3] = maxlen;
-	    p = ebcdicline + 4;
+	    p = (char *)(ebcdicline + 4);
 	    if (OpMode == Print && !asaform) {
 	      /* We know NOTHING about carriage control! */
 	      *p++ = 0x09;	/* Until we know, lets put 0x09 */

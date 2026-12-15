@@ -89,7 +89,7 @@ etprintf (char *fmt, int index, u_int32 *timep)
 }
 
 void 
-esprintf (char *prefix, int index, char *buf, int len)
+esprintf (char *prefix, int index, unsigned char *buf, int len)
 {
 	char Aline[200];
 	int i;

@@ -121,7 +121,7 @@ init_active_tcp_connection (const int Index, const int finalize)
 	struct	sockaddr_in	*SocketName;
 	int	Socket;		/* The I/O channel */
 	struct	VMctl	ControlBlock;
-	unsigned char	HostName[128];
+	char		HostName[128];
 	register int	i;
 	struct	LINE	*Line = &IoLines[Index];
 
@@ -276,7 +276,8 @@ init_active_tcp_connection (const int Index, const int finalize)
 #endif
 
 	  int ssize = SOCKBUFSIZE, rsize = SOCKBUFSIZE;
-	  int setval, setvalsz;
+	  int setval;
+	  socklen_t setvalsz;
 
 	  Socket = Line->socknum;
 
@@ -376,7 +377,7 @@ init_passive_tcp_connection (const int TcpType)
 void 
 accept_tcp_connection (void)
 {
-	int	size;
+	socklen_t	size;
 
 	size = sizeof(struct sockaddr_in);
 	if ((PassiveReadChannel = accept(PassiveSocketChannel,
@@ -391,7 +392,8 @@ accept_tcp_connection (void)
 	{
 	  int ssize = SOCKBUFSIZE, rsize = SOCKBUFSIZE;
 	  int Socket = PassiveReadChannel;
-	  int setval, setvalsz;
+	  int setval;
+	  socklen_t setvalsz;
 
 	  while (ssize > 1024) {
 	    int rc = setsockopt(Socket,SOL_SOCKET,SO_SNDBUF,
@@ -938,7 +940,7 @@ dequeue_xmit_queue (const int Index)
 		Line->flags |= F_WAIT_V_A_BIT;
 		size = (Line->XmitQueueSize)[Line->FirstXmitEntry];
 		Line->XmitSize = size;
-		p = Line->XmitBuffer;
+		p = (char *)Line->XmitBuffer;
 		q = (Line->XmitQueue)[Line->FirstXmitEntry];
 		memcpy(p, q, size);
 		free(q);	/* Free the memory allocated for it */
