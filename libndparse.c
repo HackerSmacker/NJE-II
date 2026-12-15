@@ -221,7 +221,7 @@ parse_net_data_control_record (unsigned char *buffer, int length, struct ndparam
 		key = 0;
 		if ((size = get_text_unit(p, length, &key, value)) < 0) {
 		  fprintf(stderr,
-			  "%sget_text_unit() p=%d, key=X'%04X', length=%d, rc=%d\n",
+			  "%sget_text_unit() p=%ld, key=X'%04X', length=%d, rc=%d\n",
 			  NDP,p-buffer,key,ilen,size);
 		  trace(buffer,ilen,1);
 		  return size;

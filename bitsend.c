@@ -182,7 +182,7 @@ main (int argc, char **argv)
 	  seqid = (seqid | ((now / 86400) % (2<<7)) << 24) % 100000000;
 
 	  while (*pp) {
-	    sprintf(pftype,"%08d",seqid++);
+	    sprintf(pftype,"%08lu",seqid++);
 	    sprintf(cmdstr,"%s %s -fn %s %s -frm %s ",
 		    SENDFILECMD,To,fname,pftype,Forms);
 	    if (*Tag) {

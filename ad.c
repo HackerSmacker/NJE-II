@@ -49,8 +49,8 @@ main (int argc, char *argv[])
     exit(0);
 }
 
-dofile (fp)
-FILE *fp;
+int
+dofile (FILE *fp)
 {
     int adr, n, i;
     unsigned char buf[16];

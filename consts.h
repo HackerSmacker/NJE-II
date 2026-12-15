@@ -503,7 +503,7 @@ struct	FILE_PARAMS {
 			FileSize;	/* File size in bytes		*/
 	TIMETYPE	XmitStartTime,	/* For speed determination	*/
 			RecvStartTime;	/* In and outbound...		*/
-	time_t		NJHtime;	/* Arrived file's NJH time	*/
+	size_t		NJHtime;	/* Arrived file's NJH time	*/
 	struct	QUEUE	*FileEntry;	/* Current file's queue ptr	*/
 	struct stat	FileStats;	/* standard (UNIX) file params	*/
 	char	SpoolFileName[LINESIZE],/* Spool file name		*/

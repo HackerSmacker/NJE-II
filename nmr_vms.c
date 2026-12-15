@@ -42,7 +42,8 @@ list_users (const char *Faddress, const char *Taddress, int cmd, const char *Use
 
 	/* Init item's list */
 	list[0].code = JPI$_MODE;
-	list[0].address = &mode;  list[0].length = 4;
+	list[0].address = mode;
+	list[0].length = 4;
 	list[1].code = JPI$_USERNAME;
 	list[1].address = username;  list[1].length = (sizeof username);
 	list[2].code = list[2].length = 0;
