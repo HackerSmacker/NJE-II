@@ -29,10 +29,7 @@ static char    folders[LONG_STRING];
 /*------------------------------------------------------------*/
 
 char           *
-getline (stream, buf, bufsize)
-FILE *stream;
-char *buf;
-int bufsize;
+getline (FILE *stream, char *buf, int bufsize)
 {
     register int    n,
                     c;

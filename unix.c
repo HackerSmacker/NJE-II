@@ -1154,10 +1154,7 @@ handle_sigalrm (const int n)
  | Output: find_file() - 0 = No more files;  1 = Matching file found.
  |         FileName - The name of the found file.
  */
-int find_file(FileMask, FileName, context)
-const char *FileMask;
-char	*FileName;
-DIR	**context;
+int find_file (const char *FileMask, char *FileName, DIR **context)
 {
 	DIRENTTYPE	*dirp;
 	static char	Directory[LINESIZE],

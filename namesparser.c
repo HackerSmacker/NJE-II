@@ -27,10 +27,7 @@ char *MEMFAIL[] = { ":failure.MALLOC FAILED",NULL };
 
 
 char **
-namesparse(namesfile,picktags,selector)
-FILE *namesfile;
-char *picktags[];
-char *selector;
+namesparse (FILE *namesfile, char *picktags[], char *selector)
 {
 	int   linesize = 256;	/* Our advanced knowledge.. */
 	char *linebuf = NULL;

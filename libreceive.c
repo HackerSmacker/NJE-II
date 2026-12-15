@@ -331,10 +331,7 @@ Type2Str (const int type, char *str)
 
 
 FILE *
-dump_header(path,debugdump,binary)
-     char const *path;
-     const int debugdump;
-     int *binary;
+dump_header (char const *path, const int debugdump, int *binary)
 {
 	int	rc;
 	char	TypeStr[20];

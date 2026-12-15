@@ -873,11 +873,7 @@ _inform_filearrival (const char *path, struct FILE_PARAMS *FileParams, char *Out
    ---------------------------------------------------------------- */
 
 char *
-ReadNoncommentLine( fil,buf,bufsiz,linenump )
-     FILE **fil;
-     char *buf;
-     const int bufsiz;
-     int *linenump;
+ReadNoncommentLine (FILE **fil, char *buf, const int bufsiz, int *linenump)
 {
 	char *s;
 

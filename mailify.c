@@ -95,8 +95,7 @@ int sendmail_pid = 0;
 
 extern FILE	*sendmail_open __((MailifyParam *mfp));
 FILE	*
-sendmail_open(mfp)
-MailifyParam *mfp;
+sendmail_open (MailifyParam *mfp)
 {
 	int pipes[2];
 	int i;
@@ -151,9 +150,7 @@ MailifyParam *mfp;
 
 extern void	sendmail_abort __((FILE *ofp, MailifyParam *mfp));
 void
-sendmail_abort(ofp,mfp)
-FILE *ofp;
-MailifyParam *mfp;
+sendmail_abort (FILE *ofp, MailifyParam *mfp)
 {
 	int status = 0, hispid;
 	if (sendmail_pid && ofp) {
@@ -170,9 +167,7 @@ MailifyParam *mfp;
 
 extern int	sendmail_close __((FILE *ofp, MailifyParam *mfp));
 int
-sendmail_close(ofp,mfp)
-FILE *ofp;
-MailifyParam *mfp;
+sendmail_close (FILE *ofp, MailifyParam *mfp)
 {
 	int status = 0, hispid;
 	if (ofp) {

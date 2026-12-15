@@ -219,11 +219,7 @@ main (int argc, char **argv)
 }
 
 static int
-splitsrc( infile,pieces,piecebase,piecesize )
-     FILE *infile;
-     char **pieces[];
-     char *piecebase;
-     int piecesize;
+splitsrc (FILE *infile, char **pieces[], char *piecebase, int piecesize)
 {
 	char	piecename[256];
 	char	buf[1024];

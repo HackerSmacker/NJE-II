@@ -56,9 +56,7 @@
 char *progname = "quickdf";
 extern int errno;
 
-main(argc,argv)
-int argc;
-char *argv[];
+int main (int argc, char *argv[])
 {
 	struct statfs fsstat;
 	struct stat   st;

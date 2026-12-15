@@ -141,10 +141,7 @@ crack_header (const char *line)
 }
 
 int
-parse_envelope(infile,FileParams,assign_oid)
-FILE *infile;
-struct FILE_PARAMS *FileParams;
-const int assign_oid;
+parse_envelope (FILE *infile, struct FILE_PARAMS *FileParams, const int assign_oid)
 {
 	int	i;
 	register char	*p, *s;

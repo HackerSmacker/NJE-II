@@ -166,10 +166,7 @@ read_configuration (void)
 
    ---------------------------------------------------------------- */
 
-static char *ReadNoncommentLine( fil,buf,bufsiz )
-     FILE **fil;
-     char *buf;
-     const int bufsiz;
+static char *ReadNoncommentLine (FILE **fil, char *buf, const int bufsiz)
 {
 	char *s;
 

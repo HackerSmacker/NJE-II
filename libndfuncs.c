@@ -151,12 +151,7 @@ insert_text_unit (int InputKey, int InputParameter, unsigned char *InputString, 
  | Start of a Netdata file. Fill the first 3 INMR's into the buffer.
  */
 int
-fill_inmr01(PUNCH,infile,From,To,fname,ftype,lrecl,recfm,askack)
-struct puncher *PUNCH;
-FILE	*infile;
-char	*From, *To, *fname, *ftype, *askack;
-int	recfm;
-int	lrecl;
+fill_inmr01 (struct puncher *PUNCH, FILE *infile, char *From, char *To, char *fname, char *ftype, int lrecl, int recfm, char *askack)
 {
 	char	TempLine[800], *p;
 	char	line[40];
