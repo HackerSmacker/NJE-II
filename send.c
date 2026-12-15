@@ -51,7 +51,7 @@ int silent_wordwrap = 0;
 int LogLevel = 1;
 FILE *LogFd = NULL;
 
-extern int send_nje();
+extern int send_nje(int, char *, char *, char *);
 
 int 
 main (int cc, char **vv)

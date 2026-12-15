@@ -64,7 +64,7 @@ struct Bintree {
 	int   heapsize;		/* Allocated size of the system		*/
 	int   eltsize;		/* Single element size			*/
 	int   need_rebalance;	/* Flag a need for rebalance		*/
-	int (*eltcompare)();	/* Routine doing the compare		*/
+	int (*eltcompare)(const void *, const void *);	/* Routine doing the compare	*/
 	void *datastore;	/* Arbitary size data storage		*/
 	void *tmpstore;		/* Single entry store for swaps		*/
 };
@@ -115,7 +115,7 @@ struct BTheader {
  */
 
 struct Bintree *
-bintree_open (const char *filename, int eltsize, int (*eltcompare)(void))
+bintree_open (const char *filename, int eltsize, int (*eltcompare)(const void *, const void *))
 {
 	struct Bintree *BT = NULL;
 	struct BTheader BTH;

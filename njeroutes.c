@@ -20,9 +20,10 @@ extern int errno;
 char *pname;
 
 int 
-CompareRoute (struct ROUTE_DATA *r1, struct ROUTE_DATA *r2)
+CompareRoute (const void *v1, const void *v2)
 {
-	return strcmp(r1->DestNode, r2->DestNode);
+	return strcmp(((const struct ROUTE_DATA *)v1)->DestNode, 
+		      ((const struct ROUTE_DATA *)v2)->DestNode);
 }
 
 int 

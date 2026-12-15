@@ -581,9 +581,10 @@ struct spoolids {
 };
 
 static int 
-spoolid_compare (struct spoolids *s1, struct spoolids *s2)
+spoolid_compare (const void *v1, const void *v2)
 {
-	return strcmp(s1->name,s2->name);
+	return strcmp(((const struct spoolids *)v1)->name, 
+		      ((const struct spoolids *)v2)->name);
 }
 
 static int 

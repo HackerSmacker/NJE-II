@@ -59,7 +59,7 @@ add_gone (void)
 {
 	char	*LoginDirectory;
 	char	UserName[128], CommandLine[128];
-	struct	passwd	*UserEntry, *getpwnam();
+	struct	passwd	*UserEntry;
 
 	mcuserid(UserName);
 	if ((UserEntry = getpwnam(UserName)) == NULL) {
@@ -107,7 +107,7 @@ display_file (void)
 	int	counter;
 	char	line[256];
 	char	FileName[128], UserName[128], *LoginDirectory;
-	struct	passwd	*UserEntry, *getpwnam();
+	struct	passwd	*UserEntry;
 	FILE	*fd;
 
 	mcuserid(UserName);

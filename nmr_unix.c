@@ -145,7 +145,7 @@ void
 send_cpu_time (const char *Faddress, const char *Taddress)
 {
 	char	line[LINESIZE];
-	struct	tm	*tm, *localtime();
+	struct	tm	*tm;
 	time_t	clock;
 
 	time(&clock);		/* Get the current time */

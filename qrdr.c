@@ -54,8 +54,9 @@ struct namedate {
 };
 
 static int 
-cmpnamedate (const struct namedate *p1, const struct namedate *p2)
+cmpnamedate (const void *v1, const void *v2)
 {
+  const struct namedate *p1 = v1, *p2 = v2;
   return (p1->mtime) - (p2->mtime);
 }
 
@@ -114,7 +115,7 @@ study_dir (char *dirpath)
 	}
 	if (entrycount > 0) {
 	  int i;
-	  qsort(namedates,entrycount,sizeof(struct namedate), (int (*)(const void*, const void*))cmpnamedate);
+	  qsort(namedates,entrycount,sizeof(struct namedate), cmpnamedate);
 	  for (i = 0; i < entrycount; ++i) {
 	    rc |= dump_header(namedates[i].name, dirpath, namedates[i].mtime);
 	    free(namedates[i].name);

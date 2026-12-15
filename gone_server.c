@@ -94,7 +94,7 @@ send_gone (const char *UserName, char *string)
 	char	*LoginDirectory, *p, FileName[512];
 	FILE	*fd;
 	int	oldumask;
-	struct passwd *pwd, *getpwnam();
+	struct passwd *pwd;
 
 /* Get login directory and open the file */
 	if (get_gone_user(UserName, &LoginDirectory) < 0)

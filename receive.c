@@ -47,8 +47,8 @@ int LogLevel = 2;
 FILE *LogFd = NULL;
 
 extern	FILE	*dump_header __(( char const *path, const int debugdump, int *binary ));
-extern	void	debug_headers();
-extern	void	pad_to_size();
+extern	void	debug_headers(unsigned char const *buf, const int buflen);
+extern	void	pad_to_size(unsigned char *line, int cursize, int wantedsize, int padchar);
 extern	void	dump_punchline __((struct ndparam *ndp, unsigned char *buf, int len, int reclen, const int style));
 extern	void	dump_printmccline __((struct ndparam *ndp, unsigned char *buf, int len, int reclen, const int style));
 extern	void	dump_printasaline __((struct ndparam *ndp, unsigned char SRCB, unsigned char *buf, int len, int reclen, const int style));

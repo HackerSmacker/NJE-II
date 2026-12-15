@@ -48,10 +48,10 @@ FILE	*AddressFd;	/* Temporary - for DMF routine address */
 
 static void  init_lines_data_base __(( void ));
 static void  init_variables __(( void ));
-static void  handle_sigsegv();
+static void  handle_sigsegv(int);
 #ifdef SIGBUS /* Not everybody has strict alignments -- RISC processors
 		 usually do, and raise a SIGBUS at such conditions. */
-static void  handle_sigbus();
+static void  handle_sigbus(int);
 #endif
 
 INTERNAL int	LogLevel;	/* Referenced in READ_CONFIG.C also	*/

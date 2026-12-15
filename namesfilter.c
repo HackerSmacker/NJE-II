@@ -13,7 +13,7 @@
 #include <string.h>
 #include "sysexits.h"
 
-extern char **namesparse(/*FILE *namesfile, char **picktags, char *selector*/);
+extern char **namesparse(FILE *namesfile, char *picktags[], char *selector);
 
 char *progname = "<namesfilter>";
 

@@ -130,7 +130,7 @@ restart_channel (const int Index)
 					   state change */
 	register int	i;	/* Stream index */
 
-	extern void abort_streams_and_requeue();
+	extern void abort_streams_and_requeue(int);
 
 	Line = &(IoLines[Index]);
 	if (Index > MAX_LINES || Line->HostName[0] == 0) {

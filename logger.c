@@ -69,7 +69,7 @@ char *
 local_time (void)
 {
 	static	char	TimeBuff[80];
-	struct	tm	*tm, *localtime();
+	struct	tm	*tm;
 	time_t	clock;
 
 	time(&clock);		/* Get the current time */
