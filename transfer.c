@@ -30,11 +30,8 @@ FILE *LogFd  = NULL;
 
 /* ================================================================ */
 
-void
-transfer( transparency,path,Destin )
-     const int transparency;
-     const char *path; 
-	   char *Destin;
+void 
+transfer (const int transparency, const char *path, char *Destin)
 {
   
 	FILE	*TransferF;
@@ -136,10 +133,8 @@ transfer( transparency,path,Destin )
 
 /* ================================================================ */
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	const char *path;
 	char *Destin;

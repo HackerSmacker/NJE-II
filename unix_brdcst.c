@@ -33,10 +33,8 @@ extern int alarm_happened;
 * 0 in case of error, number of messages sent otherwise.
 * In case of error, errno can be examined.
 */
-int
-send_user(User, msg)
-const char *User;
-char *msg;
+int 
+send_user (const char *User, char *msg)
 {
 	int cnt = 0, fdutmp;
 	int ftty;

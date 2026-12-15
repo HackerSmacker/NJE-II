@@ -61,10 +61,8 @@ char *pname = "<RECEIVE>";
 struct ndparam ndparam;	/* For NETDATA parser */
 
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	int debugdump = 0;
 	int dumpstyle = 1;	/* default style: ASCII output */
@@ -201,13 +199,8 @@ main(argc,argv)
 extern char FileName[], FileExt[];
 
 
-int
-dump_file(path,outpath,binary,dumpstyle,debugdump)
-     char const *path;
-     char const *outpath;
-     int binary;
-     const int dumpstyle;
-     const int debugdump;
+int 
+dump_file (char const *path, char const *outpath, int binary, const int dumpstyle, const int debugdump)
 {
 	unsigned char	line[1005];
 	FILE	*fd;
@@ -401,17 +394,16 @@ dump_file(path,outpath,binary,dumpstyle,debugdump)
 
 }
 
-void
-bug_check(string)
-char const      *string;
+void 
+bug_check (char const *string)
 {
 	fprintf(stderr, "RECEIVE: Bug check: %s\n", string);
         exit(0);
 }
 
 
-void
-usage()
+void 
+usage (void)
 {
 	fprintf(stderr,"%s:  [-d] [-b | -rawpun] filename\n",pname);
 	fprintf(stderr,"%s:  -a       output converted to ASCII (default).\n",pname);

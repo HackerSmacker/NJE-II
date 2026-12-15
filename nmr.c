@@ -56,10 +56,8 @@ char	HelpText[][80] = {
  | The main entry point. All NMR's are received here and dispatched from
  | Here.
  */
-void
-handle_NMR(NmrRecord, size)
-struct	NMR_MESSAGE	*NmrRecord;
-const int	size;
+void 
+handle_NMR (struct NMR_MESSAGE *NmrRecord, const int size)
 {
 	char	ToName[20], ToNode[20], MessageText[132+8+2],
 		OriginNode[20], OriginName[20], line[LINESIZE];
@@ -178,13 +176,15 @@ const int	size;
  | Send the NMR. Parse the address (which arrives as User@Site), and queue it
  | to the correct line.
  */
-void
-send_nmr(Faddress, Taddress, Text, size, format, Cflag)
-const	MSGCODES format;	/* ASCII or EBCDIC	*/
-const	int	Cflag;		/* Command or Message	*/
-	int	size;
-const	char	*Faddress, *Taddress;
-void		*Text;
+void 
+send_nmr (
+    const char *Faddress,
+    const char *Taddress,
+    void *Text,
+    int size,
+    const MSGCODES format,	/* ASCII or EBCDIC	*/
+    const int Cflag		/* Command or Message	*/
+)
 {
 	char	*text = (char *)Text;
 	char	*p, line[LINESIZE], FromName[20], NodeKey[20];
@@ -405,8 +405,8 @@ void		*Text;
 	nmr_queue_msg(&Msg);
 }
 
-void nmr_queue_msg(Msg)
-struct MESSAGE *Msg;
+void 
+nmr_queue_msg (struct MESSAGE *Msg)
 {
 	char	TempLine[LINESIZE], LineName[20], line[LINESIZE];
 	char	CharacterSet[16];	/* Not needed but returned
@@ -501,12 +501,14 @@ struct MESSAGE *Msg;
  | algorithm. This allows us to "chain" alternative routes.
  |   The character set for directly connected line is forced to be EBCDIC.
  */
-int
-find_line_index(NodeName, LineName, CharacterSet, PrimLinep, AltLinep)
-	char	*NodeName;	/* The nodename we are looking for */
-	char	*LineName;	/* The actual line to route to */
-	char	*CharacterSet;	/* ASCII or EBCDIC. */
-int	*PrimLinep, *AltLinep;	/* Store link indexes */
+int 
+find_line_index (
+    char *NodeName,	/* The nodename we are looking for */
+    char *LineName,	/* The actual line to route to */
+    char *CharacterSet,	/* ASCII or EBCDIC. */
+    int *PrimLinep,
+    int *AltLinep	/* Store link indexes */
+)
 {
 	int	i;
 	char	NodeKey[16], LineName2[16], TempLine[LINESIZE];
@@ -614,9 +616,8 @@ int	*PrimLinep, *AltLinep;	/* Store link indexes */
  | A command was sent to the local node. Parse it and send the reply to
  | the originator.
  */
-void
-handle_local_command(OriginNode, UserName, MessageText)
-const char	*OriginNode, *UserName, *MessageText;
+void 
+handle_local_command (const char *OriginNode, const char *UserName, const char *MessageText)
 {
 	char	Faddress[20], Taddress[20], line[LINESIZE];
 	char	KeyWord[SHORTLINE], param1[SHORTLINE], param2[SHORTLINE];
@@ -776,10 +777,8 @@ logger(1,"NMR: Local cmd MSG, Taddress='%s', msg='%s'\n",Taddress,MessageText);
  | Show the route of that node. Show both the permannet route (in table) and
  | the active route (if we have alternate route active).
  */
-static void
-query_route(Faddress, Taddress, NodeName)
-const	char	*Faddress, *Taddress;
-	char	*NodeName;
+static void 
+query_route (const char *Faddress, const char *Taddress, char *NodeName)
 {
 	char	line[LINESIZE], ActiveRoute[16],
 		CharacterSet[16];

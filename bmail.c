@@ -45,9 +45,8 @@ FILE *LogFd = NULL;
 
 unsigned char linehdr[2] = { 0x80, 80 };
 
-void
-usage(str)
-char *str;
+void 
+usage (char *str)
 {
   fprintf(stderr, "Usage: bmail [-u origuser] [-v] [-tag RSCS-TAG] [-M mailername]\n             [-nd Gateway-address | -b(smtp) Gateway-address]\n             FromUser@FromNode ToUser@ToNode [ToUser@ToNode...]\n");
   fprintf(stderr, "  File is taken from the standard input\n");
@@ -56,10 +55,8 @@ char *str;
   exit(1);
 }
 
-int
-main(argc, argv)
-int	argc;
-char	*argv[];
+int 
+main (int argc, char *argv[])
 {
 	char	ebcdicline[LSIZE]; /* 80 needed, more available.. */
 	char	outbuf[85];

@@ -42,9 +42,7 @@ static int Reg_Exits_cnt = 0;
 /* static int Reg_Exits_spc = 0; */
 
 static struct MSG_EXIT *
-exit_alloc(p_exits,p_cnt,p_spc)
-struct MSG_EXIT ***p_exits;
-int *p_cnt, *p_spc;
+exit_alloc (struct MSG_EXIT ***p_exits, int *p_cnt, int *p_spc)
 {
 	/* p_exits points to the exit array variable.. */
 	struct MSG_EXIT *mex = (void*) malloc(sizeof(struct MSG_EXIT));
@@ -70,9 +68,10 @@ int *p_cnt, *p_spc;
 	return mex;
 }
 
-int
-read_message_config( path )  /* Config reader... */
-     const char *path;
+int 
+read_message_config (  /* Config reader... */
+    const char *path
+)
 {
 	FILE *cfg = fopen(path,"r");
 	char line[512];
@@ -248,9 +247,7 @@ bad_entry:
 }
 
 static const char *
-find_tok_start(string,number)
-const char *string;
-const int number;
+find_tok_start (const char *string, const int number)
 {
 	int i = 1;
 
@@ -272,11 +269,8 @@ const int number;
 	return string;
 }
 
-static int
-cmd_builtin(Exit,touser,tonode,fruser,frnode,text)
-const struct MSG_EXIT *Exit;
-const char *touser, *tonode, *fruser, *frnode;
-char *text;
+static int 
+cmd_builtin (const struct MSG_EXIT *Exit, const char *touser, const char *tonode, const char *fruser, const char *frnode, char *text)
 {
 	char line[800];
 	char Faddress[20],Taddress[20];
@@ -352,18 +346,14 @@ logger(1,"UNIX_MSGS: cmd_builtin(`%s') -- unknown builtin on command `%s'!\n",
 }
 
 
-static void
-msg_pipeout(Exit,touser,tonode,fruser,frnode,text)
-const struct MSG_EXIT *Exit;
-const char *touser, *tonode, *fruser, *frnode, *text;
+static void 
+msg_pipeout (const struct MSG_EXIT *Exit, const char *touser, const char *tonode, const char *fruser, const char *frnode, const char *text)
 {
 	/* XXX: MSG_PIPEOUT() TO BE IMPLEMENTED! */
 }
 
-static void
-msgcmd_run(Exit,touser,tonode,fruser,frnode,text)
-const struct MSG_EXIT *Exit;
-const char *touser, *tonode, *fruser, *frnode, *text;
+static void 
+msgcmd_run (const struct MSG_EXIT *Exit, const char *touser, const char *tonode, const char *fruser, const char *frnode, const char *text)
 {
 	pid_t pid;
 	char *args, *p;
@@ -508,9 +498,8 @@ const char *touser, *tonode, *fruser, *frnode, *text;
                  the star. If there is 3rd argument, don't match at all..
    "TOKEN**" -- Match any token starting with "TOKEN" -string.
  */
-int
-cmd_match(cmdstr,MsgTxt)
-const char *cmdstr, *MsgTxt;
+int 
+cmd_match (const char *cmdstr, const char *MsgTxt)
 {
 	const char *cmd = cmdstr;
 	const char *txt = MsgTxt;
@@ -598,13 +587,8 @@ const char *cmdstr, *MsgTxt;
 /* Process exits, return 0, if didn't match, or othervice must
    use either BRCAST, or builtin commands..   Return 1, if
    the thing got handled already.  */
-static int
-msg_exit_proc(Exits,ExitCnt,ToName,ToNode,FromName,FromNode,cmdmsg,MsgTxt)
-const struct MSG_EXIT **Exits;
-const int ExitCnt;
-const char *ToName, *ToNode, *FromName, *FromNode;
-const NMRCODES cmdmsg;
-char *MsgTxt;
+static int 
+msg_exit_proc (const struct MSG_EXIT **Exits, const int ExitCnt, const char *ToName, const char *ToNode, const char *FromName, const char *FromNode, const NMRCODES cmdmsg, char *MsgTxt)
 {
 	int i;
 
@@ -679,11 +663,8 @@ char *MsgTxt;
 }
 
 
-void
-message_exit(ToName,ToNode,FromName,FromNode,cmdmsg,MsgTxt)
-const char *ToName, *ToNode, *FromName, *FromNode;
-const NMRCODES cmdmsg;
-char *MsgTxt;
+void 
+message_exit (const char *ToName, const char *ToNode, const char *FromName, const char *FromNode, const NMRCODES cmdmsg, char *MsgTxt)
 {
 	char	MsgBuf[20+142];
 	int 	i;
@@ -736,18 +717,15 @@ char *MsgTxt;
 
 
 
-void
-msg_register(ptr,size)
-const void *ptr;
-const int size;
+void 
+msg_register (const void *ptr, const int size)
 {
 	/* XXX: msg_register() TO BE IMPLEMENTED! */
 }
 
 
-int
-msg_helper(FrAddr,ToAddr)
-const char *FrAddr, *ToAddr;
+int 
+msg_helper (const char *FrAddr, const char *ToAddr)
 {
 	FILE *helpf;
 	char line[200];

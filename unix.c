@@ -96,8 +96,8 @@ u_int32 socket_access_key;
  | Init the command socket. We use a datagram socket.
  	[mea] Using  mkfifo()  for it !
  */
-void
-init_command_mailbox()
+void 
+init_command_mailbox (void)
 {
 	int	fd;
 	char	path[LINESIZE];
@@ -260,8 +260,8 @@ init_command_mailbox()
 /*
  | Close the operator communication channel (we are shutting down).
  */
-void
-close_command_mailbox()
+void 
+close_command_mailbox (void)
 {
 	close(CommandSocket);
 	CommandSocket = -1;
@@ -271,9 +271,8 @@ close_command_mailbox()
 /*
  | Send a message to console and log it in our logfile.
  */
-void
-send_opcom(text)
-const char *text;
+void 
+send_opcom (const char *text)
 {
 	int	ftty;
 	char	line[512];
@@ -300,8 +299,8 @@ const char *text;
  | second to poll the active sockets.
  | The timer's AST is called by the main routine wach second.
  */
-void
-init_timer()
+void 
+init_timer (void)
 {
 	long	i;
 
@@ -313,8 +312,8 @@ init_timer()
 /*
  | The AST routine that is waked-up once a second.
  */
-time_t
-timer_ast()
+time_t 
+timer_ast (void)
 {
 	long	i;
 	struct	LINE	*Line;
@@ -395,11 +394,12 @@ timer_ast()
  | as is done on the VMS.
  | A constant which decalres the routine to call on timeout is also expected.
  */
-int
-queue_timer(expiration, Index, WhatToDo)
-int		expiration;
-TimerType	WhatToDo;
-int		Index;			/* Index in IoLines array */
+int 
+queue_timer (
+    int expiration,
+    int Index,			/* Index in IoLines array */
+    int WhatToDo
+)
 {
 	int	i;
 	time_t	now;
@@ -426,11 +426,12 @@ int		Index;			/* Index in IoLines array */
 	return 0;	/* To make LINT quiet... */
 }
 
-void
-queue_timer_reset(expiration, Index, WhatToDo)
-int		expiration;
-TimerType	WhatToDo;
-int		Index;			/* Index in IoLines array */
+void 
+queue_timer_reset (
+    int expiration,
+    int Index,			/* Index in IoLines array */
+    int WhatToDo
+)
 {
 	int	i;
 	time_t	now;
@@ -453,9 +454,10 @@ int		Index;			/* Index in IoLines array */
 /*
  | Dequeue a timer element (I/O completed ok, so we don't need this timeout).
  */
-void
-dequeue_timer(TimerIndex)
-int	TimerIndex;		/* Index into our timer queue */
+void 
+dequeue_timer (
+    int TimerIndex		/* Index into our timer queue */
+)
 {
 	if (TimerQueue[TimerIndex].expire == 0) {
 	  /* Dequeueing a non-existent entry... */
@@ -472,9 +474,10 @@ int	TimerIndex;		/* Index into our timer queue */
 /*
  | Delete all timer entries associated with a line.
  */
-void
-delete_line_timeouts(Index)
-int	Index;			/* Index in IoLines array */
+void 
+delete_line_timeouts (
+    int Index			/* Index in IoLines array */
+)
 {
 	register int	i;
 
@@ -489,8 +492,8 @@ int	Index;			/* Index in IoLines array */
  | Loop over all lines. If some line is in INACTIVE to RETRY state and the
  | AUTO-RESTART flag is set, try starting it.
  */
-static void
-auto_restart_lines()
+static void 
+auto_restart_lines (void)
 {
 	int	i;
 	struct	LINE	*Line;
@@ -526,8 +529,8 @@ auto_restart_lines()
  | If FD_SET is defined, then we should use the system
  | supplied macros and data structure for Select() call.
  */
-void
-poll_sockets()
+void 
+poll_sockets (void)
 {
 	int	j, nfds;
 	struct	timeval	timeout;
@@ -831,9 +834,8 @@ poll_sockets()
 }
 
 /* ================================================================ */
-static void
-parse_file_queue(fd)
-const int fd;
+static void 
+parse_file_queue (const int fd)
 {
 	unsigned char line[LINESIZE];
 	int size;
@@ -866,9 +868,8 @@ logger(1, "parse_file_queuer() cnt=%d\n", file_queuer_cnt);
 /*
  | Read from the socket and parse the command.
  */
-static void
-parse_op_command(CommandSocket)
-int *CommandSocket;
+static void 
+parse_op_command (int *CommandSocket)
 {
 	char	*p, line[LINESIZE];
 	int	size = 0;
@@ -941,9 +942,10 @@ int *CommandSocket;
  */
 #ifdef BSD_SIGCHLDS
 
-void
-handle_childs(n)  /* signal(SIGCHLD,handle_childs); */
-const int n;
+void 
+handle_childs (  /* signal(SIGCHLD,handle_childs); */
+    const int n
+)
 {
 #ifdef	_POSIX_SOURCE	/* WE DO  waitpid()  */
 	int status;
@@ -1006,9 +1008,10 @@ const int n;
 #endif /* BSD_SIGCHLDS */
 
 
-void
-handle_sighup(n) /* signal(SIGHUP,handle_sighup); */
-const int n;
+void 
+handle_sighup ( /* signal(SIGHUP,handle_sighup); */
+    const int n
+)
 {
 	/*  Right, we have been HUPed.  Thus we must go and re-read
 	    exit config databases.  Should we also drop connections ? */
@@ -1051,8 +1054,8 @@ const int n;
 }
 
 
-void
-log_line_stats()
+void 
+log_line_stats (void)
 {
 
 	register int i;
@@ -1089,9 +1092,10 @@ log_line_stats()
 }
 
 
-void
-handle_sigterm(n) /* signal(SIGTERM,handle_sigterm); */
-const int n;
+void 
+handle_sigterm ( /* signal(SIGTERM,handle_sigterm); */
+    const int n
+)
 {
 	/*  Right, we have been TERMed.
 	    Thus we must go and close everything.  Flush counters... */
@@ -1105,9 +1109,10 @@ const int n;
 	log_line_stats();
 }
 
-void
-handle_sigusr1(n) /* signal(SIGUSR1,handle_sigusr1); */
-const int n;
+void 
+handle_sigusr1 ( /* signal(SIGUSR1,handle_sigusr1); */
+    const int n
+)
 {
 	/*  Right, we have been USR1ed.
 	    Thus we must go and close everything.  Flush counters... */
@@ -1125,9 +1130,8 @@ const int n;
 
 int alarm_happened = 0;
 
-void
-handle_sigalrm(n)
-const int n;
+void 
+handle_sigalrm (const int n)
 {
 	signal(SIGALRM,handle_sigalrm);
 	alarm_happened = 1;
@@ -1234,11 +1238,12 @@ DIR	**context;
  | Set the flags to hold the F_IN_HEADER flag so we know to start reading our
  | header in normal ASCII mode.
 */
-int
-open_xmit_file(Index, Stream, FileName)
-const int	Index;		/* Index into IoLine structure */
-const int	Stream;
-const char	*FileName;
+int 
+open_xmit_file (
+    const int Index,		/* Index into IoLine structure */
+    const int Stream,
+    const char *FileName
+)
 {
 	struct	LINE	*Line;
 	FILE	*fd;
@@ -1271,10 +1276,11 @@ const char	*FileName;
  | RECEIVE_TEMP.TMP; It'll be renamed later to a more sensible name.
  |  Caller must make sure that the stream number is within range.
 */
-int
-open_recv_file(Index, Stream)
-int	Index,		/* Index into IoLine structure */
-	Stream;	/* In the range 0-7 */
+int 
+open_recv_file (
+    int Index,		/* Index into IoLine structure */
+    int Stream	/* In the range 0-7 */
+)
 {
 	FILE	*fd;
 	char	FileName[LINESIZE];
@@ -1319,10 +1325,13 @@ int	Index,		/* Index into IoLine structure */
 /*
  |  Write the given string into the file.
 */
-int
-uwrite(Index, Stream, string, size)
-const void	*string;	/* Line descption */
-const int	Index, Stream, size;
+int 
+uwrite (
+    const int Index,
+    const int Stream,
+    const void *string,	/* Line descption */
+    const int size
+)
 {
 	FILE	*fd;
 
@@ -1350,11 +1359,14 @@ const int	Index, Stream, size;
  | The function returns the number of
  | characters read, or -1 if error.
 */
-int
-uread(Index, Stream, string, size)
+int 
+uread (
 /* Read one record from file */
-unsigned char	*string;	/* Line descption */
-const int	Stream, Index, size;
+    const int Index,
+    const int Stream,
+    unsigned char *string,	/* Line descption */
+    const int size
+)
 {
 	FILE	*fd;
 	unsigned short NewSize;
@@ -1390,9 +1402,8 @@ const int	Stream, Index, size;
 /*
  | Close and Delete a file given its index into the Lines database.
  */
-void
-delete_file(Index, direction, Stream)
-int	Index, direction, Stream;
+void 
+delete_file (int Index, int direction, int Stream)
 {
 	FILE	*fd;
 	char	*FileName;
@@ -1426,9 +1437,8 @@ int	Index, direction, Stream;
  | Close a file given its index into the Lines database.
  | The file size is returned.
  */
-int	/* [mea] add 'int' here.. */
-close_file(Index, direction, Stream)
-int	Index, direction, Stream;
+int 
+close_file (int Index, int direction, int Stream)
 {
 	FILE	*fd;
 	long	FileSize;
@@ -1473,9 +1483,7 @@ int	Index, direction, Stream;
  |       from the FABS and RABS which start with OUT (VMS output file).
  */
 char *
-rename_file(FileParams, flag, direction)
-struct FILE_PARAMS *FileParams;
-const int flag, direction;
+rename_file (struct FILE_PARAMS *FileParams, const int flag, const int direction)
 {
 	char	InputFile[LINESIZE], ToNode[30], UnderScores[9], *p;
 	static char	line[LINESIZE];/* Will return here the new file name */
@@ -1524,9 +1532,8 @@ const int flag, direction;
 }
 
 
-int
-get_file_size(FileName)
-const char	*FileName;
+int 
+get_file_size (const char *FileName)
 {
 	struct	stat	Stat;
 
@@ -1547,9 +1554,8 @@ const char	*FileName;
  * (By [mea] - Lifted from GNU gtar)
  */
 
-int
-make_dirs(pathname)
-	char *pathname;
+int 
+make_dirs (char *pathname)
 {
 	char *p;			/* Points into path */
 	int madeone = 0;		/* Did we do anything yet? */
@@ -1585,9 +1591,8 @@ make_dirs(pathname)
 
 
 
-void
-read_ebcasc_table(filepath)
-char *filepath;
+void 
+read_ebcasc_table (char *filepath)
 {
 	int fd;
 	static unsigned char ebuf[8+512+10];

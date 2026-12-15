@@ -115,10 +115,7 @@ struct BTheader {
  */
 
 struct Bintree *
-bintree_open(filename,eltsize,eltcompare)
-const char *filename;
-const short eltsize;
-int (*eltcompare)();
+bintree_open (const char *filename, int eltsize, int (*eltcompare)(void))
 {
 	struct Bintree *BT = NULL;
 	struct BTheader BTH;
@@ -200,9 +197,8 @@ int (*eltcompare)();
 }
 
 
-int
-bintree_close(BT)
-struct Bintree *BT;
+int 
+bintree_close (struct Bintree *BT)
 {
 	int rc;
 
@@ -215,11 +211,12 @@ struct Bintree *BT;
 
 
 /* Find an index to the data */
-static int
-__bintree_find(BT, datum, nearby)
-struct Bintree *BT;
-void *datum;
-const int nearby;	/* Accept any result, we need to find pivot point */
+static int 
+__bintree_find (
+    struct Bintree *BT,
+    void *datum,
+    const int nearby	/* Accept any result, we need to find pivot point */
+)
 {
 	int lo, hi, mid, rc = 0;
 
@@ -250,10 +247,8 @@ const int nearby;	/* Accept any result, we need to find pivot point */
 }
 
 /* Feed in the new entry */
-int
-bintree_insert(BT, datum)
-struct Bintree *BT;
-void *datum;
+int 
+bintree_insert (struct Bintree *BT, void *datum)
 {
 	int rc = 0;
 	struct BTheader BTH;
@@ -306,10 +301,8 @@ void *datum;
 
 
 /* Find an entry, and delete it */
-int
-bintree_delete(BT, datum)
-struct Bintree *BT;
-void *datum;
+int 
+bintree_delete (struct Bintree *BT, void *datum)
 {
 	int index, count;
 	char *ptr;
@@ -348,9 +341,7 @@ void *datum;
 
 /* Find an entry, and return pointer to it */
 void *
-bintree_find(BT, datum)
-struct Bintree *BT;
-void *datum;
+bintree_find (struct Bintree *BT, void *datum)
 {
 	int index = __bintree_find(BT,datum,0);
 
@@ -361,10 +352,8 @@ void *datum;
 
 /*  With found pointer, had the data updated, and now
     tell the system to update it also on the disk */
-int
-bintree_update(BT, datumptr)
-struct Bintree *BT;
-void *datumptr;
+int 
+bintree_update (struct Bintree *BT, void *datumptr)
 {
 	long offset = sizeof(struct BTheader) + ((char*)datumptr - (char*)(BT->datastore));
 	int rc = 0;

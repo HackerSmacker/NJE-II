@@ -27,8 +27,8 @@ extern const int sys_nerr;
 struct Bintree *routedb = NULL;
 
 /* Database needs this comparison routine.. */
-int CompareRoute(r1,r2)
-struct ROUTE_DATA *r1, *r2;
+int 
+CompareRoute (struct ROUTE_DATA *r1, struct ROUTE_DATA *r2)
 {
 	return strcmp(r1->DestNode, r2->DestNode);
 }
@@ -37,8 +37,8 @@ struct ROUTE_DATA *r1, *r2;
 /*
  | Open the address file.
  */
-int
-open_route_file()
+int 
+open_route_file (void)
 {
 
 	routedb = bintree_open(TABLE_FILE,
@@ -55,8 +55,8 @@ open_route_file()
 /*
  | Close the file. Since the descriptor is static, we need this routine.
  */
-void
-close_route_file()
+void 
+close_route_file (void)
 {
 	bintree_close(routedb);
 	routedb = NULL;
@@ -68,11 +68,8 @@ close_route_file()
  | which corresponds to it, and 1. Return 0, if nothing found, and no
  | 'defaultroute'.    Flag 'defaultroute' by returning -1.
  */
-int
-get_route_record(key, line, LineSize)
-const char	*key;
-char		*line;
-const int	LineSize;
+int 
+get_route_record (const char *key, char *line, const int LineSize)
 {
 	struct ROUTE_DATA Key, *Route;
 
@@ -109,10 +106,8 @@ const int	LineSize;
  | Change a route of node. If it exists, update its record. If not, add it.
  | If the node is not local, the format used is EBCDIC.
  */
-void
-change_route(Node, Route)
-const char	*Node;
-char		*Route;
+void 
+change_route (const char *Node, char *Route)
 {
 	char	line[LINESIZE];
 	struct ROUTE_DATA Key, *Routep;

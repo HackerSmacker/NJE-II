@@ -189,11 +189,8 @@ MailifyParam *mfp;
 
 /* ---------------------------------------------------------------- */
 
-void mailify_bsmtp(buffer,size,ndp,mfp)
-void const *buffer;
-int size;
-struct ndparam *ndp;
-MailifyParam *mfp;
+void 
+mailify_bsmtp (void const *buffer, int size, struct ndparam *ndp, MailifyParam *mfp)
 {
 	char	key4[6];
 	char	*bp = (char *)buffer;
@@ -388,11 +385,8 @@ MailifyParam *mfp;
 
 /* ---------------------------------------------------------------- */
 
-void mailify_note(buffer,size,ndp,mfp)
-void const *buffer;
-const int size;
-struct ndparam *ndp;
-MailifyParam *mfp;
+void 
+mailify_note (void const *buffer, const int size, struct ndparam *ndp, MailifyParam *mfp)
 {
 	if (mfp->logfile)
 	  fprintf(mfp->logfile,"** Got PROFS NOTE, NO CODE TO MAILIFY IT!\n");
@@ -401,11 +395,8 @@ MailifyParam *mfp;
 
 /* ---------------------------------------------------------------- */
 
-void mailify_defrt1(buffer,size,ndp,mfp)
-void const *buffer;
-const int size;
-struct ndparam *ndp;
-MailifyParam *mfp;
+void 
+mailify_defrt1 (void const *buffer, const int size, struct ndparam *ndp, MailifyParam *mfp)
 {
 	if (mfp->logfile)
 	  fprintf(mfp->logfile,"** Got DEFRT1 MAIL, NO CODE TO MAILIFY IT!\n");
@@ -414,10 +405,8 @@ MailifyParam *mfp;
 
 /* ---------------------------------------------------------------- */
 
-void mailify(buffer,size,ndp)
-void const *buffer;
-const int size;
-struct ndparam *ndp;
+void 
+mailify (void const *buffer, const int size, struct ndparam *ndp)
 {
 	MailifyParam *mfp = (MailifyParam*)ndp->outfile;
 	((char*)buffer)[size] = 0;
@@ -447,8 +436,8 @@ struct ndparam *ndp;
 }
 
 
-void mailifyclose(ndp)
-struct ndparam *ndp;
+void 
+mailifyclose (struct ndparam *ndp)
 {
 	MailifyParam *mfp = (MailifyParam*)ndp->outfile;
 
@@ -501,13 +490,8 @@ extern char FileName[], FileExt[];
 
 int	dump_file __(( char const *path, char const *outpath, int binary, const int dumpstyle, const int debugdump ));
 
-int
-dump_file(path,outpath,binary,dumpstyle,debugdump)
-     char const *path;
-     char const *outpath;
-     int binary;
-     const int dumpstyle;
-     const int debugdump;
+int 
+dump_file (char const *path, char const *outpath, int binary, const int dumpstyle, const int debugdump)
 {
 	unsigned char	line[1005];
 	FILE	*fd;
@@ -705,9 +689,8 @@ dump_file(path,outpath,binary,dumpstyle,debugdump)
 
 /* ---------------------------------------------------------------- */
 
-void
-bug_check(string)
-char const      *string;
+void 
+bug_check (char const *string)
 {
 	fprintf(stderr, "RECEIVE: Bug check: %s\n", string);
         exit(0);
@@ -716,8 +699,8 @@ char const      *string;
 /* ---------------------------------------------------------------- */
 
 extern void usage __((void));
-void
-usage()
+void 
+usage (void)
 {
 	fprintf(stderr,"%s:  [-d] [-b | -rawpun] filename\n",pname);
 	fprintf(stderr,"%s:  -a       output converted to ASCII (default).\n",pname);
@@ -733,10 +716,8 @@ usage()
 
 /* ---------------------------------------------------------------- */
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	int debugdump = 0;
 	int dumpstyle = 1;	/* default style: ASCII output */

@@ -35,8 +35,8 @@ int	file_queuer_cnt  =  0;
 static struct QUEUE *queue_hashes[HASH_SIZE];
 static int hash_inited = 0;
 
-static void
-__hash_init()
+static void 
+__hash_init (void)
 {
 	int i;
 
@@ -47,9 +47,8 @@ __hash_init()
 	hash_inited = 1;
 }
 
-static void
-hash_insert(Entry)
-struct QUEUE *Entry;
+static void 
+hash_insert (struct QUEUE *Entry)
 {
 	int i;
 
@@ -61,9 +60,8 @@ struct QUEUE *Entry;
 	queue_hashes[i] = Entry;
 }
 
-static void
-hash_delete(Entry)
-struct QUEUE *Entry;
+static void 
+hash_delete (struct QUEUE *Entry)
 {
 	int i, match = 0;
 	struct QUEUE *hp1, *hp2;
@@ -110,8 +108,7 @@ struct QUEUE *Entry;
 }
 
 static struct QUEUE *
-hash_find(Entry)
-struct QUEUE *Entry;
+hash_find (struct QUEUE *Entry)
 {
 	int i;
 	struct QUEUE *hp2;
@@ -157,8 +154,8 @@ struct QUEUE *Entry;
  | If it points to a Null byte, then this is not the first call, and the
  | find-file routine already has the parameters in its internal variables.
  */
-int
-init_files_queue()
+int 
+init_files_queue (void)
 {
 	int	i = -1, pid;
 	long	FileSize;
@@ -282,11 +279,8 @@ init_files_queue()
 
 /* ================ submit_file()  ================ */
 
-static void
-submit_file(fd, FileName, FileSize)
-const int fd;
-const char	*FileName;
-int	FileSize;
+static void 
+submit_file (const int fd, const char *FileName, int FileSize)
 {
 	unsigned char	line[LINESIZE];
 	long	size;
@@ -311,11 +305,13 @@ int	FileSize;
  | We try getting an alternate route if possible. If the status returned is
  | that the link exists but inactive, we must loop again and look for it.
 */
-void
-queue_file(FileName, FileSize, ToAddr, Entry)
-const char	*FileName, *ToAddr;
-const int	FileSize;	/* File size in blocks */
-struct QUEUE	*Entry;
+void 
+queue_file (
+    const char *FileName,
+    const int FileSize,	/* File size in blocks */
+    const char *ToAddr,
+    struct QUEUE *Entry
+)
 {
 	register char	*p;
 	register int	i;
@@ -449,11 +445,8 @@ struct QUEUE	*Entry;
  | to the file's size.
  */
 
-void
-add_to_file_queue(Line, Index, Entry)
-struct LINE *Line;
-const int Index;
-struct QUEUE *Entry;
+void 
+add_to_file_queue (struct LINE *Line, const int Index, struct QUEUE *Entry)
 {
 	struct	QUEUE	*keep, *keep2;
 	int FileSize = Entry->FileSize;
@@ -517,11 +510,7 @@ struct QUEUE *Entry;
 
 
 struct QUEUE *
-build_queue_entry(FileName, LineIndex, FileSize, ToAddr, FileParams)
-const char *FileName, *ToAddr;
-const int LineIndex;
-const int FileSize;
-struct FILE_PARAMS *FileParams;
+build_queue_entry (const char *FileName, const int LineIndex, const int FileSize, const char *ToAddr, struct FILE_PARAMS *FileParams)
 {
 	struct	QUEUE	*Entry;
 	struct	LINE	*Line;
@@ -577,10 +566,11 @@ struct FILE_PARAMS *FileParams;
 /*
  | Show the files queued for each line.
  */
-void
-show_files_queue(UserName,LinkName)
-const char	*UserName;		/* To whom to broadcast the reply */
-char *LinkName;
+void 
+show_files_queue (
+    const char *UserName,		/* To whom to broadcast the reply */
+    char *LinkName
+)
 {
 	int	i, j = 0;
 	struct	QUEUE	*QE;
@@ -655,9 +645,7 @@ char *LinkName;
 
 
 struct QUEUE *
-dequeue_file_entry_ok(Index,Line, freeflg)
-const int Index, freeflg;
-struct LINE	*Line;
+dequeue_file_entry_ok (const int Index, struct LINE *Line, const int freeflg)
 {
 	struct	QUEUE	*FE,*FE2, *QFE = NULL;
 	struct	FILE_PARAMS *FP = & Line->OutFileParams[Line->CurrentStream];
@@ -715,10 +703,8 @@ struct LINE	*Line;
 	return QFE;
 }
 
-void
-requeue_file_entry(Index,Line)
-const int Index;
-struct LINE	*Line;
+void 
+requeue_file_entry (const int Index, struct LINE *Line)
 {
 	int i = Line->CurrentStream;
 	struct QUEUE *Entry;
@@ -733,9 +719,7 @@ struct LINE	*Line;
 
 
 struct QUEUE *
-pick_file_entry(Index,Line)
-const int Index;
-const struct LINE *Line;
+pick_file_entry (const int Index, const struct LINE *Line)
 {
 	struct QUEUE *FileEntry = Line->QueueStart;
 	int i = Line->QueuedFiles+1;
@@ -761,9 +745,8 @@ const struct LINE *Line;
 }
 
 
-int /* Count actives */
-requeue_file_queue(Line)
-struct LINE *Line;
+int 
+requeue_file_queue (struct LINE *Line)
 {
 	struct QUEUE	*Entry, *NextEntry;
 	int activecnt = 0;
@@ -808,9 +791,8 @@ struct LINE *Line;
 }
 
 
-int /* Count actives */
-delete_file_queue(Line)
-struct LINE *Line;
+int 
+delete_file_queue (struct LINE *Line)
 {
 	struct QUEUE	*Entry, *NextEntry;
 	int activecnt = 0;

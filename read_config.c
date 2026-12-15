@@ -75,8 +75,8 @@ int LuserUidLevel = 1;		/* Only root may fake who sends messages ? */
 char	FileExits[1024] = "";
 char	MsgExits[1024]  = "";
 
-int
-read_configuration()
+int 
+read_configuration (void)
 {
 	int	i, ThingsRead, NumParams, LineNumber, BufSize, TimeOut;
 	FILE	*fd;

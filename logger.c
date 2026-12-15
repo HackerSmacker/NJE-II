@@ -66,7 +66,7 @@ logger(int lvl, ...)
  | Return the time in a printable format; to be used by Bug-Check and Logger.
  */
 char *
-local_time()
+local_time (void)
 {
 	static	char	TimeBuff[80];
 	struct	tm	*tm, *localtime();
@@ -102,10 +102,8 @@ local_time()
 	*NextLinePosition = '\0'; \
 }
 
-void
-trace(p, n, lvl)
-const void *p;
-const int	n, lvl;
+void 
+trace (const void *p, const int n, const int lvl)
 {
 	register int	count, i;
 	char	line[LINESIZE];

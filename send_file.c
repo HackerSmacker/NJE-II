@@ -47,9 +47,8 @@ EXTERNAL struct JOB_TRAILER	NetworkJobTrailer;
  | it is saved to the next call to this routine in a
  | static buffer.
  */
-void
-send_file_buffer(Index)
-const int	Index;
+void 
+send_file_buffer (const int Index)
 {
 	register int	MaxSize, CurrentSize, i;
 	unsigned char	OutputLine[MAX_BUF_SIZE],
@@ -202,9 +201,8 @@ logger(2,"SEND_FILE: EOF on line %s stream %d\n",Line->HostName,Stream);
 	ASCII_TO_EBCDIC(TempLine, (USER), i); \
 	PAD_BLANKS((USER), i, 8); }
 
-int
-send_njh_dsh_record(Index, flag, SYSIN)
-const int	Index, flag, SYSIN;
+int 
+send_njh_dsh_record (const int Index, const int flag, const int SYSIN)
 {
 	struct	LINE	*Line;
 	struct	FILE_PARAMS	*FileParams;
@@ -471,9 +469,8 @@ const int	Index, flag, SYSIN;
 /*
  | Send the job trailer. Add the count of lines in the file.
  */
-void
-send_njt(Index, SYSIN)
-const int	Index, SYSIN;
+void 
+send_njt (const int Index, const int SYSIN)
 {
 	unsigned char	OutputLine[LINESIZE];
 	int	TempVar, position;

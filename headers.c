@@ -143,8 +143,8 @@ INTERNAL struct	SIGNON	ResponseSignon = {
 		0, 0		/* Features are none... */
 	};
 
-void
-init_headers()
+void 
+init_headers (void)
 {
   NetworkJobHeader.LENGTH   = htons(sizeof(struct JOB_HEADER));
   NetworkJobHeader.LENGTH_4 = htons(sizeof(struct JOB_HEADER) - 4);

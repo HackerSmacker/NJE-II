@@ -54,7 +54,8 @@ FILE	*MessageFd;
  | the username and starts with the command code CMD_GONE_ADD, and then send
  | it to the NJE emulator.
  */
-void add_gone()
+void 
+add_gone (void)
 {
 	char	*LoginDirectory;
 	char	UserName[128], CommandLine[128];
@@ -79,7 +80,8 @@ void add_gone()
 /*
  | Inform the NJE emulator to remove the user from the gone list.
  */
-void remove_gone()
+void 
+remove_gone (void)
 {
 	char	CommandLine[128];
 
@@ -90,7 +92,8 @@ void remove_gone()
 }
 
 
-void logout_process()
+void 
+logout_process (void)
 {
 	printf("Logout now!!!!\n");
 }
@@ -98,7 +101,8 @@ void logout_process()
 /*
  | Display the file on the screen, one screen at a time. Delete it after done.
  */
-void display_file()
+void 
+display_file (void)
 {
 	int	counter;
 	char	line[256];
@@ -146,8 +150,8 @@ void display_file()
 	unlink(FileName);
 }
 
-void
-usage()
+void 
+usage (void)
 {
   printf("\
 YGONE: Inform NJE transporter about your intention to disappear\n\
@@ -165,9 +169,8 @@ YGONE: Inform NJE transporter about your intention to disappear\n\
  | named /CONTINUE - only trap terminal messages and do not logout; this is
  | general and have no special connection to the NJE emulator.
  */
-int main(cc, vv)
-char	**vv;
-int	cc;
+int 
+main (int cc, char **vv)
 {
 	read_configuration();
 	if(cc == 1) {	/* No parameters */

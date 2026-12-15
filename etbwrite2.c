@@ -9,7 +9,8 @@
 #define MAIN -1
 #include "ebcdic.h"
 
-main()
+int 
+main (void)
 {
   int i;
 

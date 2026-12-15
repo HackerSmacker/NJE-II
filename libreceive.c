@@ -66,10 +66,8 @@ extern FILE *fopen();
 
 #define eprintf(...) fprintf (stderr, __VA_ARGS__)
 
-void etprintf(fmt,index,timep)
-char *fmt;
-int index;
-u_int32 *timep;
+void 
+etprintf (char *fmt, int index, u_int32 *timep)
 {
 	time_t t;
 	struct tm *tp;
@@ -90,10 +88,8 @@ u_int32 *timep;
 	eprintf("%s\n", buf);
 }
 
-void
-esprintf(prefix,index,buf,len)
-char *prefix, *buf;
-int index,len;
+void 
+esprintf (char *prefix, int index, char *buf, int len)
 {
 	char Aline[200];
 	int i;
@@ -111,8 +107,8 @@ int index,len;
 	}
 }
 
-static int I(inc)
-int inc;
+static int 
+I (int inc)
 {
 	static int i;
 	int j = i;
@@ -122,10 +118,8 @@ int inc;
 	return j;
 }
 
-void
-debug_jobheader(NJH,len)
-struct JOB_HEADER *NJH;
-int len;
+void 
+debug_jobheader (struct JOB_HEADER *NJH, int len)
 {
 	I(-1);
 	eprintf ("NETWORK JOB HEADER:  Len=%d\n",len);
@@ -170,10 +164,8 @@ int len;
 	eprintf (" %3d - End of record\n",I(0));
 }
 
-void
-debug_datasetheader(DSH,len)
-struct DATASET_HEADER *DSH;
-int len;
+void 
+debug_datasetheader (struct DATASET_HEADER *DSH, int len)
 {
 	struct DATASET_HEADER_G    *NDH  = &DSH->NDH;
 	struct DATASET_HEADER_RSCS *RSCS;
@@ -254,10 +246,8 @@ int len;
 	  }
 }
 
-void
-debug_jobtrailer(NJT,len)
-struct JOB_TRAILER *NJT;
-int len;
+void 
+debug_jobtrailer (struct JOB_TRAILER *NJT, int len)
 {
 	eprintf ("NETWORK JOB TRAILER:  Len=%d\n",len);
 	eprintf ("   0:2  LENGTH   = D'%d'\n",ntohs(NJT->LENGTH));
@@ -284,10 +274,8 @@ static char headerbuf[512] = "";
 static int  headerlen = 0;
 static unsigned char prev_srcb = 0;
 
-void
-debug_headers(buf,buflen)
-unsigned char const *buf;
-const int buflen;
+void 
+debug_headers (unsigned char const *buf, const int buflen)
 {
 	int is_header = (*buf == NJH_SRCB ||
 			 *buf == NJT_SRCB ||
@@ -330,10 +318,8 @@ char	Form[20], Tag[140];
 static	int	TypeCode, FileId,Format;
 
 
-static void
-Type2Str(type,str)
-     const int type;
-     char *str;
+static void 
+Type2Str (const int type, char *str)
 {
 	if (type & F_PRINT)
 	  strcpy(str,"PRT");
@@ -388,10 +374,8 @@ dump_header(path,debugdump,binary)
 	return fd;
 }
 
-void
-pad_to_size(line,cursize,wantedsize,padchar)
-     unsigned char *line, padchar;
-     int cursize, wantedsize;
+void 
+pad_to_size (unsigned char *line, int cursize, int wantedsize, int padchar)
 {
 	register unsigned char *p = line + cursize -1;
 	register int cnt = wantedsize - cursize;
@@ -406,12 +390,8 @@ pad_to_size(line,cursize,wantedsize,padchar)
 char *Post = NULL; /* Post-write things.. Like Final Newline.. */
 
 
-void
-dump_punchline(ndp, buf, reclen, len, style)
-     struct ndparam *ndp;
-     unsigned char *buf;
-     register int len, reclen;
-     const int style;
+void 
+dump_punchline (struct ndparam *ndp, unsigned char *buf, register int reclen, register int len, const int style)
 {
 	if (style <= 0) {
 	  if (reclen != *buf)
@@ -460,12 +440,14 @@ dump_punchline(ndp, buf, reclen, len, style)
 	/* fflush(ndp->outfile); */
 }
 
-void
-dump_printmccline(ndp, buf, reclen, len, style)
-     struct ndparam *ndp;
-     unsigned char *buf;
-     int len, reclen; /* len = content length w/o len byte, nor cc-byte */
-     const int style;
+void 
+dump_printmccline (
+    struct ndparam *ndp,
+    unsigned char *buf,
+    int reclen, /* len = content length w/o len byte, nor cc-byte */
+    int len,
+    const int style
+)
 {
 
 	unsigned char cc;
@@ -559,12 +541,15 @@ dump_printmccline(ndp, buf, reclen, len, style)
 	}
 }
 
-void
-dump_printasaline(ndp, SRCB, buf, reclen, len, style)
-     struct ndparam *ndp;
-     unsigned char SRCB, *buf;
-     int len, reclen; /* len = content length w/o len byte, nor cc-byte */
-     const int style;
+void 
+dump_printasaline (
+    struct ndparam *ndp,
+    int SRCB,
+    unsigned char *buf,
+    int reclen, /* len = content length w/o len byte, nor cc-byte */
+    int len,
+    const int style
+)
 {
 	unsigned char cc;
 

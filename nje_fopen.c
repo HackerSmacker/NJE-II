@@ -44,15 +44,15 @@ static FILE *fopenlog = NULL;
 
 extern int errno;
 
-static void fopen_init()
+static void 
+fopen_init (void)
 {
   fopenlog = stderr;
   initialized = 1;
 }
 
-static void fopenerr(name,msg,dumpfps,oerrno)
-char *name, *msg;
-int dumpfps, oerrno;
+static void 
+fopenerr (char *name, char *msg, int dumpfps, int oerrno)
 {
 	extern char *sys_errlist[];
 

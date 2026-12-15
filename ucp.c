@@ -59,10 +59,10 @@ struct Commands {
 	  { "", 0 }
 	};
 
-extern void process_cmd();
-extern void show_help();
-extern int parse_command();
-extern void command();
+extern void process_cmd(char *line);
+extern void show_help(void);
+extern int parse_command(char* line);
+extern void command(int cmd, int value, char *string, int param);
 
 
 char LOCAL_NAME   [10];
@@ -72,10 +72,8 @@ char LOG_FILE     [80] = "-";
 int LogLevel = 1;
 FILE *LogFd = NULL;
 
-int
-main(cc, vv)
-int	cc;
-char	**vv;
+int 
+main (int cc, char **vv)
 {
 	char	line[LINESIZE];
 	int	i;
@@ -100,9 +98,8 @@ char	**vv;
 	exit(0);
 }
 
-void
-process_cmd(line)
-char	*line;
+int 
+process_cmd (char *line)
 {
 	char	*p, KeyWord[80], param1[80], param2[80], param3[80];
 	char	TempStr[160];
@@ -257,8 +254,8 @@ char	*line;
 	}
 }
 
-void
-show_help()
+void 
+show_help (void)
 {
 	printf("   HELP  - Show this message\n");
 	printf("   SHOW LINE/QUEUE - Show lines or queue status\n");
@@ -288,14 +285,9 @@ show_help()
  | Send the command. The command is in CMD, a numeric value (if needed) is in
  | VALUE, and a string value (if needed) is in STRING.
  */
-void
-command(cmd, value, string, param)
-int	cmd, value, param;
-char	*string;
+int 
+command (int cmd, int value, char *string, int param)
 {
-#ifdef VMS
-	struct	DESC	MailBoxDesc;
-#endif
 	char	line[LINESIZE];
 	long	size;
 
@@ -340,9 +332,8 @@ char	*string;
 
 
 
-int
-parse_command(line)
-char	*line;
+int 
+parse_command (char *line)
 {
 	int	i;
 

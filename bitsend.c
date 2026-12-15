@@ -31,10 +31,8 @@ char LOG_FILE     [80] = "-";
 int LogLevel = 1;
 FILE *LogFd = NULL;
 
-int
-main(argc,argv)
-	int argc;
-	char **argv;
+int 
+main (int argc, char **argv)
 {
 	FILE	*bitctrl;
 	char	**pieces = NULL;

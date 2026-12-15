@@ -33,14 +33,14 @@ static cmdbox_t cmdbox = CMD_UNKNOWN;
 #endif
 static int gotalarm = 0;
 
-static void send_alarm()
+static void 
+send_alarm (void)
 {
   gotalarm = 1;
 }
 
-int  send_cmd_msg(cmdbuf,cmdlen,offlineok)
-const void *cmdbuf;
-const int cmdlen, offlineok;
+int 
+send_cmd_msg (const void *cmdbuf, const int cmdlen, const int offlineok)
 {
 	u_int32	accesskey;
 	int	oldgid, rc = 0, fd;

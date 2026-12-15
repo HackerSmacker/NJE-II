@@ -19,16 +19,14 @@ extern int errno;
 
 char *pname;
 
-int CompareRoute(r1,r2)
-struct ROUTE_DATA *r1, *r2;
+int 
+CompareRoute (struct ROUTE_DATA *r1, struct ROUTE_DATA *r2)
 {
 	return strcmp(r1->DestNode, r2->DestNode);
 }
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	char	*c, line[132],
 		site[21], LineName[21], format[20],

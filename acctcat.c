@@ -10,17 +10,15 @@
 char LOCAL_NAME[80];
 char BITNET_QUEUE[80];
 
-void
-usage()
+void 
+usage (void)
 {
 	fprintf(stderr,"Usage:  acctcat /path/to/rscs/acct-file\n");
 	exit(2);
 }
 
-int
-main(argc,argv)
-const int argc;
-const char *argv[];
+int 
+main (const int argc, const char *argv[])
 {
 	struct RSCSLOG RL,RLa;
 	FILE *logfil = NULL;

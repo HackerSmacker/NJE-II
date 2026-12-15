@@ -19,9 +19,8 @@ static int rscslog = -1;
 
 static struct RSCSLOG RL;
 
-void
-rscsacct_open(logfilename)
-const char *logfilename;
+void 
+rscsacct_open (const char *logfilename)
 {
 	if (rscslog >= 0) close(rscslog);
 
@@ -38,8 +37,8 @@ const char *logfilename;
 }
 
 
-void
-rscsacct_close()
+void 
+rscsacct_close (void)
 {
 	if (rscslog >= 0) close(rscslog);
 	rscslog = -1;
@@ -47,10 +46,8 @@ rscsacct_close()
 }
 
 
-void
-rscsacct_log(FileParams,xmit_or_recv)
-const struct FILE_PARAMS *FileParams;
-const int xmit_or_recv;
+void 
+rscsacct_log (const struct FILE_PARAMS *FileParams, const int xmit_or_recv)
 {
 	time_t now;
 	struct tm *tm_var;

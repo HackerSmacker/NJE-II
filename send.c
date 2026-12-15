@@ -30,9 +30,8 @@
 #define CMD_MSG 0
 #define CMD_CMD 1
 
-void
-usage(explanation)
-char *explanation;
+void 
+usage (char *explanation)
 {
 	if (!explanation) {
 	  fprintf(stderr,"Usage: send [-u fromuser|-s] [-c{ommand}] [@]node [command string]\n");
@@ -54,10 +53,8 @@ FILE *LogFd = NULL;
 
 extern int send_nje();
 
-int
-main(cc, vv)
-char	**vv;
-int	cc;
+int 
+main (int cc, char **vv)
 {
 	char	text[LINESIZE];
 	char	address[32];
@@ -253,10 +250,8 @@ int	cc;
 }
 
 
-int
-send_nje(type, from, address, text)
-int	type;
-char	*from, *address, *text;
+int 
+send_nje (int type, char *from, char *address, char *text)
 {
 	char	line[140], *p;
 	int	size;

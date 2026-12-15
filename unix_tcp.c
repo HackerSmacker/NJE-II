@@ -56,9 +56,8 @@ extern const int sys_nerr;
 
 /*  Systems have differing ways to define NON-blocking IO..
     Basically again the  SysV vs. BSD.. */
-int
-setsockblocking(sock,on)
-int sock, on;
+int 
+setsockblocking (int sock, int on)
 {
 #if defined(O_NONBLOCK)	/* This means POSIX.1 ?? */
 	int flags = fcntl(sock, F_GETFL, 0);
@@ -88,10 +87,11 @@ int sock, on;
 /*
  | Get the other host's IP address using name-server routines.
  */
-static u_int32	/* RETURNED IN NETWORK ORDER! */
-get_host_ip_address(Index, HostName)
-const int Index;
-const char *HostName;	/* Name or 4 dotted numbers */
+static u_int32 
+get_host_ip_address (
+    const int Index,
+    const char *HostName	/* Name or 4 dotted numbers */
+)
 {
 	u_int32	address;
 	struct hostent *hent;
@@ -115,9 +115,8 @@ const char *HostName;	/* Name or 4 dotted numbers */
  | If we are the initiating side, queue a non-blocking receive. If it fails,
  | close the channel, and re-queue a retry for 5 minutes later.
  */
-void
-init_active_tcp_connection(Index,finalize)
-const int	Index, finalize;
+void 
+init_active_tcp_connection (const int Index, const int finalize)
 {
 	struct	sockaddr_in	*SocketName;
 	int	Socket;		/* The I/O channel */
@@ -322,9 +321,8 @@ const int	Index, finalize;
 /*
  | Create a local socket. Bind a name to it if we must be the secondary side.
  */
-void
-init_passive_tcp_connection(TcpType)
-const int TcpType;
+void 
+init_passive_tcp_connection (const int TcpType)
 {
 	int on = 1;
 
@@ -375,8 +373,8 @@ const int TcpType;
  | Some connection to our passive end. Try doing Accept on it; if successfull,
  | wait for input on it. This input will call Read-passive-TCP-connection.
  */
-void
-accept_tcp_connection()
+void 
+accept_tcp_connection (void)
 {
 	int	size;
 
@@ -433,8 +431,8 @@ accept_tcp_connection()
  | Some input has been received for the passive end. Try receiving the OPEN
  | block in one read (and hopefully we'll receive it all).
  */
-void
-read_passive_tcp_connection()
+void 
+read_passive_tcp_connection (void)
 {
 	register int	i, size, Index;
 	short	ReasonCode;	/* For signaling the other side,
@@ -601,10 +599,8 @@ RetryConnection:
  | count, we continue to receive until the count exceeded. Then we call the
  | routine that handles the input data.
  */
-void
-unix_tcp_receive(Index, line)
-int	Index;
-struct	LINE *line;
+void 
+unix_tcp_receive (int Index, struct LINE *line)
 {
 	struct LINE *Line = line;
 	int	i, size = 0, rsize = 0;
@@ -873,10 +869,8 @@ struct	LINE *line;
 
 
 #ifdef	NBSTREAM
-void
-tcp_partial_write(Index,flg)
-const int Index;
-const int flg;
+void 
+tcp_partial_write (const int Index, const int flg)
 {
 	struct	LINE	*Line = &IoLines[Index];
 	int rc;
@@ -925,9 +919,8 @@ const int flg;
 #endif
 
 #ifdef USE_XMIT_QUEUE
-int
-dequeue_xmit_queue(Index)
-const int Index;
+int 
+dequeue_xmit_queue (const int Index)
 {
 	struct LINE	*Line = &IoLines[Index];
 
@@ -964,10 +957,8 @@ const int Index;
 /*
  | Write a block to TCP.
  */
-void
-send_unix_tcp(Index, line, size)
-const int	Index, size;
-const void	*line;
+void 
+send_unix_tcp (const int Index, const void *line, const int size)
 {
 	struct	LINE	*Line = &IoLines[Index];
 
@@ -1166,9 +1157,8 @@ const void	*line;
  | We have an accept active always. When the connection will be accepted,
  | the correct line will be located by the accept routine.
  */
-void
-close_unix_tcp_channel(Index)
-int	Index;
+void 
+close_unix_tcp_channel (int Index)
 {
 	close(IoLines[Index].socknum);
 	IoLines[Index].socknum = -1;
@@ -1183,10 +1173,8 @@ int	Index;
  * writen() -- At least POSIX-systems do tend to return -1, with
  *	       errno = EINTR for various reasons.  If so, retry..
  */
-int
-writen(fd,buf,len)
-const int fd, len;
-const void *buf;
+int 
+writen (const int fd, const void *buf, const int len)
 {
 	const unsigned char *cbuf = (unsigned char *)buf;
 	int rc = 0;
@@ -1233,10 +1221,8 @@ const void *buf;
  * readn() -- At least POSIX-systems do tend to return -1, with
  *	      errno = EINTR for various reasons.  If so, retry..
  */
-int
-readn(fd,buf,len)
-const int fd, len;
-void *buf;
+int 
+readn (const int fd, void *buf, const int len)
 {
 	unsigned char *cbuf = (unsigned char *)buf;
 	int rc = 0;

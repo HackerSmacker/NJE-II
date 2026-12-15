@@ -43,9 +43,8 @@ char *cmdname = "<sendfile>";
 
 /* ================ usage() ================ */
 
-void
-usage(explain)
-char *explain;
+void 
+usage (char *explain)
 {
   fprintf(stderr, "punch/print/sendfile/submit:\n");
   fprintf(stderr, "Usage: %s ToUser@ToNode [-u origuser] [-class SpoolClass]\n",cmdname);
@@ -70,10 +69,8 @@ char *explain;
 
 /* ================ main() ================ */
 
-int
-main(argc, argv)
-int	argc;
-char	*argv[];
+int 
+main (int argc, char *argv[])
 {
 	unsigned char	From[LSIZE], To[LSIZE], 
 			fname[20], ftype[20], Forms[9], Dist[9], FrUser[9];

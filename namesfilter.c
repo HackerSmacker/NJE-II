@@ -17,9 +17,8 @@ extern char **namesparse(/*FILE *namesfile, char **picktags, char *selector*/);
 
 char *progname = "<namesfilter>";
 
-void
-usage(msg)
-	char *msg;
+void 
+usage (char *msg)
 {
 	if (msg) {
 	  fprintf(stderr,"%s: %s\n",progname,msg);
@@ -43,8 +42,8 @@ extern int strncmp(); */
 #define FMT_SMAIL    3
 #define FMT_NETSOFT  4
 
-void strlower(s)
-	char *s;
+void 
+strlower (char *s)
 {
 	while (*s != 0) {
 	  if (*s >= 'A' && *s <= 'Z')
@@ -53,10 +52,8 @@ void strlower(s)
 	}
 }
 
-int
-main(argc,argv)
-	int argc;
-	char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	char **np;
 	static char *picklist[] = { "node.","internet.",

@@ -176,10 +176,8 @@ char *selector;
 
 
 #ifdef	TEST
-int
-main(argc,argv)
-int argc;
-char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	char *picklist[] =  {
 	  "node.","internet.","servers1.","servers2.",NULL

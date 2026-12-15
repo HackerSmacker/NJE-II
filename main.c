@@ -68,10 +68,8 @@ EXTERNAL struct	DATASET_HEADER	NetworkDatasetHeader;
  | The main engine. Initialize all things, fire read requests, and then hiber.
  | All the work will be done in AST level.
  */
-int
-main(cc, vv)
-char	*vv[];
-int cc;
+int 
+main (int cc, char *vv[])
 {
 	char	line[512];		/* Long buffer for OPCOM messages */
 	long	LOAD_DMF();		/* The loading routine of DMF framing
@@ -300,8 +298,8 @@ int cc;
  | If so, scan all lines. If none is active we can shut: change MustShutDown
  | to 1 (Imediate shut) and wakeup the main routine to do the real shutdown.
  */
-void
-can_shut_down()
+void 
+can_shut_down (void)
 {
 	register int	i;
 
@@ -322,8 +320,8 @@ can_shut_down()
 /*
  | Clear the line database. Init the initial values.
  */
-static void
-init_lines_data_base()
+static void 
+init_lines_data_base (void)
 {
 	int	i, j;
 
@@ -396,9 +394,8 @@ init_lines_data_base()
 /*
  | Log the string, and then abort.
  */
-void
-bug_check(string)
-const char	*string;
+void 
+bug_check (const char *string)
 {
 	int i;
 	char line[80];
@@ -429,8 +426,8 @@ const char	*string;
 /*
  | Init some commonly used variables.
  */
-static void
-init_variables()
+static void 
+init_variables (void)
 {
 
 	/* Create our name in EBCDIC */
@@ -464,9 +461,8 @@ init_variables()
 /* ---------------------------------------------------------------- */
 /*   SIGSEGV, and SIGBUS are LOGGED with these.. */
 
-static void
-handle_sigsegv(n)
-int n;
+static void 
+handle_sigsegv (int n)
 {
 	signal(SIGSEGV,SIG_DFL);
 	logger(1,"Got SIGSEGV!\n");
@@ -474,9 +470,8 @@ int n;
 }
 
 #ifdef SIGBUS
-static void
-handle_sigbus(n)
-int n;
+static void 
+handle_sigbus (int n)
 {
 	signal(SIGBUS,SIG_DFL);
 	logger(1,"Got SIGBUS!\n");

@@ -40,10 +40,8 @@ EXTERNAL struct	EOF_BLOCK	EOFblock;
  | the prefix space allocation.
  | All localized into this module
  */
-int
-recv_file_open(Index, Stream)
-const int Index;
-const int Stream;
+int 
+recv_file_open (const int Index, const int Stream)
 {
 	int rc;
 	FILE *fd;
@@ -73,10 +71,8 @@ const int Stream;
  | the main logic should not send ACK, since we sent here some record. 1 is
  | returned when we received something which should be acked normally.
  */
-int
-receive_file(Index, Buffer, BufferSize)
-const int	Index, BufferSize;
-const void	*Buffer;
+int 
+receive_file (const int Index, const void *Buffer, const int BufferSize)
 {
 	/* The state of the stream we handle now */
 	StreamStates	*StreamState;
@@ -238,11 +234,8 @@ const void	*Buffer;
  | Do not worry about the place/phase of protocol in this module.
  */
 
-static void
-save_header(SRCB, buffer, BufferSize, Index, Stream)
-const int SRCB;
-const void *buffer;
-const int BufferSize, Index, Stream;
+static void 
+save_header (const int SRCB, const void *buffer, const int BufferSize, const int Index, const int Stream)
 {
 	struct LINE	*Line = &IoLines[Index];
 	char	*bufp = NULL;
@@ -332,10 +325,13 @@ const int BufferSize, Index, Stream;
  | if needed. Also inform sender if no Quiet form.
  | Called from Receive_file().
  */
-static int
-finish_file(Index, Stream, StreamState, SYSIN)
-int		Index, Stream, SYSIN;
-StreamStates	*StreamState;	/* The state of the stream we handle now */
+static int 
+finish_file (
+    int Index,
+    int Stream,
+    StreamStates *StreamState,	/* The state of the stream we handle now */
+    int SYSIN
+)
 {
 	unsigned char	OutputLine[LINESIZE], MessageSender[20];
 	char		*FileName;
@@ -477,9 +473,8 @@ StreamStates	*StreamState;	/* The state of the stream we handle now */
  | If there is an error in the headers the channel is restarted
  | and the function returns -1. In a normal case it returns zero.
  */
-static int
-parse_headers(Index, Stream, WriteIt)
-const int	Index, Stream, WriteIt;
+static int 
+parse_headers (const int Index, const int Stream, const int WriteIt)
 {
 	int	i, size;
 	unsigned char	*p,
@@ -832,9 +827,8 @@ const int	Index, Stream, WriteIt;
  | close the output file, put it on hold-Abort for later inspection, and
  | reset the stream's state.
  */
-static void
-file_sender_abort(Index, Stream, SYSIN)
-int	Index, Stream, SYSIN;
+static void 
+file_sender_abort (int Index, int Stream, int SYSIN)
 {
 
 	/* Send EOF block to confirm this abort */
@@ -861,9 +855,8 @@ int	Index, Stream, SYSIN;
  | close the output file, put it on hold-Abort for later inspection, and
  | reset the stream's state.
  */
-static void
-abort_file(Index, Stream, SYSIN)
-int	Index, Stream, SYSIN;
+static void 
+abort_file (int Index, int Stream, int SYSIN)
 {
 
 	/* Send Reject-file to abort file */
