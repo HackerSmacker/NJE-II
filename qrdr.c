@@ -114,7 +114,7 @@ study_dir (char *dirpath)
 	}
 	if (entrycount > 0) {
 	  int i;
-	  qsort(namedates,entrycount,sizeof(struct namedate),cmpnamedate);
+	  qsort(namedates,entrycount,sizeof(struct namedate), (int (*)(const void*, const void*))cmpnamedate);
 	  for (i = 0; i < entrycount; ++i) {
 	    rc |= dump_header(namedates[i].name, dirpath, namedates[i].mtime);
 	    free(namedates[i].name);

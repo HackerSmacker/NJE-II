@@ -34,7 +34,7 @@ static cmdbox_t cmdbox = CMD_UNKNOWN;
 static int gotalarm = 0;
 
 static void 
-send_alarm (void)
+send_alarm (int signum)
 {
   gotalarm = 1;
 }

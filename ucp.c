@@ -59,11 +59,10 @@ struct Commands {
 	  { "", 0 }
 	};
 
-extern void process_cmd(char *line);
+extern int process_cmd(char *line);
 extern void show_help(void);
 extern int parse_command(char* line);
-extern void command(int cmd, int value, char *string, int param);
-
+extern int command(int cmd, int value, char *string, int param);
 
 char LOCAL_NAME   [10];
 char BITNET_QUEUE [80];
@@ -84,7 +83,7 @@ main (int cc, char **vv)
 	  while (!feof(stdin) && !ferror(stdin)) {
 	    printf("NJE-CP> ");
 	    if (fgets(line, sizeof line, stdin) == NULL)
-	      exit(0);
+	      return 0;
 	    process_cmd(line);
 	  }
 	} else {
@@ -95,7 +94,7 @@ main (int cc, char **vv)
 	  }
 	  process_cmd(line);
 	}
-	exit(0);
+	return 0;
 }
 
 int 
@@ -106,7 +105,7 @@ process_cmd (char *line)
 	int	i, NumParams, cmd;
 
 	if ((p = strchr(line, '\n')) != NULL) *p = '\0';
-	if (*line == '\0') return;	/* Null command */
+	if (*line == '\0') return 0;	/* Null command */
 	*param1 = 0;
 	*param2 = 0;
 	*param3 = 0;
@@ -124,10 +123,10 @@ process_cmd (char *line)
 		break;
 	      }
 	      if (strncasecmp(param1, "LINE", 4) == 0)
-		command(CMD_SHOW_LINES);
+		command(CMD_SHOW_LINES, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "QUEUE", 5) == 0)
-		  command(CMD_SHOW_QUEUE);
+		  command(CMD_SHOW_QUEUE, 0, NULL, 0);
 		else
 		  printf("Illegal SHOW command\n");
 	      break;
@@ -138,7 +137,7 @@ process_cmd (char *line)
 	      }
 	      sscanf(param2, "%d", &i);
 	      if (strncasecmp(param1, "LINE", 4) == 0)
-		command(CMD_START_LINE, i);
+		command(CMD_START_LINE, i, NULL, 0);
 	      else
 		printf("Illegal START command\n");
 	      break;
@@ -157,9 +156,9 @@ process_cmd (char *line)
 		break;
 	      }
 	      if (cmd == Force)
-		command(CMD_FORCE_LINE, i);
+		command(CMD_FORCE_LINE, i, NULL, 0);
 	      else
-		command(CMD_STOP_LINE, i);
+		command(CMD_STOP_LINE, i, NULL, 0);
 	      break;
 	  case Gone:
 	  case Ungone:
@@ -169,13 +168,13 @@ process_cmd (char *line)
 		  break;
 		}
 		sprintf(line, "%s %s", param1, param2);
-		command(CMD_GONE_ADD_UCP, 0, line);
+		command(CMD_GONE_ADD_UCP, 0, line, 0);
 	      } else {
 		if (NumParams != 2) {
 		  printf("Illegal GONE command\n");
 		  break;
 		}
-		command(CMD_GONE_DEL_UCP, 0, param1);
+		command(CMD_GONE_DEL_UCP, 0, param1, 0);
 	      }
 	      break;
 	  case Queue:
@@ -192,10 +191,10 @@ process_cmd (char *line)
 	      break;
 	  case Shut:
 	      if (NumParams == 1)	/* Shutdown normally */
-		command(CMD_SHUTDOWN);
+		command(CMD_SHUTDOWN, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "ABORT", 5) == 0)
-		  command(CMD_SHUTDOWN_ABRT);
+		  command(CMD_SHUTDOWN_ABRT, 0, NULL, 0);
 		else
 		  printf("Illegal SHUT command\n");
 	      break;
@@ -205,7 +204,7 @@ process_cmd (char *line)
 		break;
 	      }
 	      if (strncasecmp(param1, "DUMP", 4) == 0)
-		command(CMD_DEBUG_DUMP);
+		command(CMD_DEBUG_DUMP, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "RESCAN", 6) == 0)
 		  command(CMD_DEBUG_RESCAN,0,param2,0);
@@ -234,7 +233,7 @@ process_cmd (char *line)
 		break;
 	      }
 	      sscanf(param1, "%d", &i);
-	      command(CMD_LOGLEVEL, i);
+	      command(CMD_LOGLEVEL, i, NULL, 0);
 	      break;
 	  case Route:
 	      if (NumParams != 4) {
@@ -252,6 +251,7 @@ process_cmd (char *line)
 	      printf("Illegal command '%s'. Type HELP\n", line);
 	      break;
 	}
+	return 0;
 }
 
 void 
@@ -327,7 +327,7 @@ command (int cmd, int value, char *string, int param)
 		break;
 	}
 
-	send_cmd_msg(line, size, 0); /* Must be ONLINE! */
+	return send_cmd_msg(line, size, 0); /* Must be ONLINE! */
 }
 
 

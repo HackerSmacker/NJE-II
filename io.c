@@ -50,7 +50,7 @@ EXTERNAL int	LogLevel;
 /*============================ SHOW-LINES ==============================*/
 
 char *
-StreamStateStr (int state)
+StreamStateStr (const StreamStates state)
 {
 	switch (state) {
 	  case S_INACTIVE:
@@ -1218,7 +1218,7 @@ debug_dump_buffers (const char *UserName)
  | are manually renamed to be queued to another link. [VMS explanation]
  */
 /*static*/ void 
-debug_rescan_queue (const char *UserName, int opt)
+debug_rescan_queue (const char *UserName, const char opt)
 {
 	register int	i;
 	register struct LINE	*Line;

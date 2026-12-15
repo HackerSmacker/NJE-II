@@ -398,7 +398,7 @@ int
 queue_timer (
     int expiration,
     int Index,			/* Index in IoLines array */
-    int WhatToDo
+    const TimerType WhatToDo
 )
 {
 	int	i;
