@@ -32,7 +32,7 @@ main (int argc, char *argv[])
 	char	*c, line[132],
 		site[21], LineName[21], format[20],
 		temp_line[132];	/* Just a place holder */
-	char	in_file[80], header_file[80], out_file[80];
+	char	in_file[128], header_file[128], out_file[128];
 	FILE	*Ifd, *fd, *Dup=NULL;
 	int	counter, Dcount, lines;
 	struct ROUTE_DATA  RouteRecord;
@@ -50,9 +50,9 @@ main (int argc, char *argv[])
 	  printf("%s  Args are in order:  Header-Fname, RoutingTbl-Fname, OutputFname\n",pname);
 	  
 
-	  printf("Header file: "); fgets(header_file, 128, stdin);
-	  printf("Routing table: "); fgets(in_file, 128, stdin);
-	  printf("Output file: "); fgets(out_file, 128, stdin);
+	  printf("Header file: "); fgets(header_file, sizeof header_file, stdin);
+	  printf("Routing table: "); fgets(in_file, sizeof in_file, stdin);
+	  printf("Output file: "); fgets(out_file, sizeof in_file, stdin);
 	} else  {
 	  strncpy(header_file,argv[1], sizeof header_file -1);
 	  strncpy(in_file,argv[2], sizeof in_file -1);
