@@ -588,7 +588,7 @@ cmd_match (const char *cmdstr, const char *MsgTxt)
    use either BRCAST, or builtin commands..   Return 1, if
    the thing got handled already.  */
 static int 
-msg_exit_proc (const struct MSG_EXIT **Exits, const int ExitCnt, const char *ToName, const char *ToNode, const char *FromName, const char *FromNode, const NMRCODES cmdmsg, char *MsgTxt)
+msg_exit_proc (struct MSG_EXIT **Exits, const int ExitCnt, const char *ToName, const char *ToNode, const char *FromName, const char *FromNode, const NMRCODES cmdmsg, char *MsgTxt)
 {
 	int i;
 
