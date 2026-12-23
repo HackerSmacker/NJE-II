@@ -18,9 +18,8 @@
 #endif
 
 
-static void
-list_users(Faddress, Taddress, UserName)
-char	*Faddress, *Taddress, *UserName;
+static void 
+list_users (char *Faddress, char *Taddress, char *UserName)
 {
 	char	line[LINESIZE];
 	int	fd = 0, rc, lines;
@@ -54,7 +53,8 @@ char	*Faddress, *Taddress, *UserName;
 	}
 }
 
-int main()
+int 
+main (void)
 {
   list_users(0,0,0);
   return 0;

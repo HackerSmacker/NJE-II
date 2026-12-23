@@ -31,10 +31,8 @@ char LOG_FILE     [80] = "-";
 int LogLevel = 1;
 FILE *LogFd = NULL;
 
-int
-main(argc,argv)
-	int argc;
-	char **argv;
+int 
+main (int argc, char **argv)
 {
 	FILE	*bitctrl;
 	char	**pieces = NULL;
@@ -184,7 +182,7 @@ main(argc,argv)
 	  seqid = (seqid | ((now / 86400) % (2<<7)) << 24) % 100000000;
 
 	  while (*pp) {
-	    sprintf(pftype,"%08d",seqid++);
+	    sprintf(pftype,"%08lu",seqid++);
 	    sprintf(cmdstr,"%s %s -fn %s %s -frm %s ",
 		    SENDFILECMD,To,fname,pftype,Forms);
 	    if (*Tag) {
@@ -221,11 +219,7 @@ main(argc,argv)
 }
 
 static int
-splitsrc( infile,pieces,piecebase,piecesize )
-     FILE *infile;
-     char **pieces[];
-     char *piecebase;
-     int piecesize;
+splitsrc (FILE *infile, char **pieces[], char *piecebase, int piecesize)
 {
 	char	piecename[256];
 	char	buf[1024];

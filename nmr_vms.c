@@ -24,10 +24,8 @@ static struct	itmlist {	/* To retrive information from $GETJPI */
 		long	address;
 		long	rtn;
 	} list[3];
-void
-list_users(Faddress, Taddress, cmd, UserName)
-const char	*Faddress, *Taddress, *UserName;
-const char	 cmd;
+void 
+list_users (const char *Faddress, const char *Taddress, int cmd, const char *UserName)
 {
 	char	line[LINESIZE];
 	static	char	username[13];
@@ -44,7 +42,8 @@ const char	 cmd;
 
 	/* Init item's list */
 	list[0].code = JPI$_MODE;
-	list[0].address = &mode;  list[0].length = 4;
+	list[0].address = mode;
+	list[0].length = 4;
 	list[1].code = JPI$_USERNAME;
 	list[1].address = username;  list[1].length = (sizeof username);
 	list[2].code = list[2].length = 0;
@@ -101,9 +100,8 @@ const char	 cmd;
  | logical name SYS$WELCOME. If it doesn't start with @, send it as-is. If it
  | starts, try sending the file.
  */
-void
-send_welcome_message(Faddress, Taddress)
-const char	*Faddress, *Taddress;
+void 
+send_welcome_message (const char *Faddress, const char *Taddress)
 {
 	long	status;
 	static long		NameLength;
@@ -158,9 +156,8 @@ const char	*Faddress, *Taddress;
 /*
  | Get the CPU type and VMS version, and send it with the current time.
  */
-void
-send_cpu_time(Faddress, Taddress)
-const char	*Faddress, *Taddress;
+void 
+send_cpu_time (const char *Faddress, const char *Taddress)
 {
 	long	status;
 	static	int	CpuLength;

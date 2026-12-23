@@ -8,7 +8,8 @@
 #define MAIN -1
 #include "ebcdic.h"
 
-main()
+int 
+main (void)
 {
   fprintf(stdout,"ASC<=>EBC\n");
   fwrite(ASCII_EBCDIC,1,256,stdout);

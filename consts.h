@@ -478,8 +478,8 @@ struct	QUEUE {
 	struct	QUEUE	*next;		/* Next queue item	*/
 	int	FileSize;		/* File size in blocks	*/
 	int	state;			/* 0: waiting, >0: sending, <0: hold */
-	unsigned char	FileName[LINESIZE];	/* File name	*/
-	unsigned char	ToAddr[20];		/* Destination node */
+	char	FileName[LINESIZE];	/* File name	*/
+	char	ToAddr[20];		/* Destination node */
 	u_int32	hash;			/* For quick comparing.. */
 	struct QUEUE *hashnext;
 	int	altline;	/* Mark which line is primary route,

@@ -46,7 +46,7 @@
 
 struct Bintree { void *dummy; };
 
-extern struct Bintree *bintree_open __((const char *filename, const int eltsize, int (*eltcompare)()));
+extern struct Bintree *bintree_open __((const char *filename, const int eltsize, int (*eltcompare)(const void *, const void *)));
 extern int	bintree_close __((struct Bintree *BT));
 extern int	bintree_insert __((struct Bintree *BT, const void *datum));
 extern int	bintree_delete __((struct Bintree *BT, const void *datum));

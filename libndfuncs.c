@@ -22,11 +22,8 @@
  */
 
 /* Return 0 for failure, 1 for ok. */
-int
-punch_buffered(PUNCH,TempLine,size,flushflg)
-struct puncher *PUNCH;
-void *TempLine;
-int size,flushflg;
+int 
+punch_buffered (struct puncher *PUNCH, void *TempLine, int size, int flushflg)
 {
 	unsigned char *inbuf = TempLine;
 
@@ -88,11 +85,8 @@ int size,flushflg;
  |     InputSize - size of the string (if exists).
  |     InputType = Do we have to use InputParam or InputString?
  */
-static int
-insert_text_unit(InputKey, InputParameter, InputString, InputSize, InputType,
-	OutputLine)
-int	InputKey, InputType, InputParameter, InputSize;
-unsigned char	*InputString, *OutputLine;
+static int 
+insert_text_unit (int InputKey, int InputParameter, char *InputString, int InputSize, int InputType, char *OutputLine)
 {
 	int	size, i, j;
 	unsigned char	TextUnits[3][80];
@@ -157,12 +151,7 @@ unsigned char	*InputString, *OutputLine;
  | Start of a Netdata file. Fill the first 3 INMR's into the buffer.
  */
 int
-fill_inmr01(PUNCH,infile,From,To,fname,ftype,lrecl,recfm,askack)
-struct puncher *PUNCH;
-FILE	*infile;
-char	*From, *To, *fname, *ftype, *askack;
-int	recfm;
-int	lrecl;
+fill_inmr01 (struct puncher *PUNCH, FILE *infile, char *From, char *To, char *fname, char *ftype, int lrecl, int recfm, char *askack)
 {
 	char	TempLine[800], *p;
 	char	line[40];
@@ -282,9 +271,8 @@ int	lrecl;
 	return punch_buffered(PUNCH,TempLine,size,0);
 }
 
-int
-fill_inmr06(PUNCH)
-struct puncher *PUNCH;
+int 
+fill_inmr06 (struct puncher *PUNCH)
 {
 	char	inmr06[10]; /* INMR06 - EOF flag */
 
@@ -294,11 +282,8 @@ struct puncher *PUNCH;
 	return punch_buffered(PUNCH,inmr06,8,1); /* FLUSH! */
 }
 
-int
-punch_nddata(PUNCH,Linebuf,linesize)
-struct puncher *PUNCH;
-void *Linebuf;
-int linesize;
+int 
+punch_nddata (struct puncher *PUNCH, void *Linebuf, int linesize)
 {
 	unsigned char *linebuf = Linebuf;
 	char *p = (char*)linebuf;

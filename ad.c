@@ -6,9 +6,8 @@ unsigned char prttable[256];
 int HUJI = 0;  /* Show EBCDIC... after header */
 
 
-main(argc, argv)
-int argc;
-char *argv[];
+int 
+main (int argc, char *argv[])
 {
     FILE *fp;
     int i;
@@ -50,8 +49,8 @@ char *argv[];
     exit(0);
 }
 
-dofile (fp)
-FILE *fp;
+int
+dofile (FILE *fp)
 {
     int adr, n, i;
     unsigned char buf[16];

@@ -346,7 +346,7 @@ extern void	send_data __(( const int Index, const void *buffer, const int Size, 
 extern void	close_line __(( const int Index ));
 extern void	compute_stats __(( void ));
 extern void	vmnet_monitor __(( void ));
-extern void	parse_operator_command __(( unsigned char *line, const int length ));
+extern void	parse_operator_command __(( char *line, const int length ));
 extern void	debug_rescan_queue __(( const char *UserName, const char opt ));
 extern char	*StreamStateStr __(( const StreamStates state ));
 

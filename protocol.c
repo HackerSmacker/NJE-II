@@ -96,10 +96,8 @@ unsigned char	NullBuffer = 0;
  | line since program startup, and Errors which counts the number of errors
  | since the last seccessfull operation on the line.
  */
-static void
-error_retry(Index, Line)
-const int	Index;
-struct LINE	*Line;
+static void 
+error_retry (const int Index, struct LINE *Line)
 {
 	Line->TotalErrors++;	/* Count total errors on line */
 	Line->stats.RetriesOut += 1;
@@ -123,9 +121,8 @@ struct LINE	*Line;
  | clear them, and free their memory.
  | If there is a file in transit, change its state to waiting.
  */
-void
-restart_channel(Index)
-const int	Index;
+void 
+restart_channel (const int Index)
 {
 	struct	LINE	*Line;
 /*	struct	MESSAGE	*MessageEntry; */
@@ -133,7 +130,7 @@ const int	Index;
 					   state change */
 	register int	i;	/* Stream index */
 
-	extern void abort_streams_and_requeue();
+	extern void abort_streams_and_requeue(int);
 
 	Line = &(IoLines[Index]);
 	if (Index > MAX_LINES || Line->HostName[0] == 0) {
@@ -211,12 +208,13 @@ const int	Index;
 /*
  | Some input has been arrived from some line.
  */
-void
-input_arrived(Index, status, buffer, size)
-const int	Index,		/* Index in IoLines */
-		status;		/* VMS I/O status of read */
-      int	size;
-void		*buffer;
+void 
+input_arrived (
+    const int Index,		/* Index in IoLines */
+    const int status,		/* VMS I/O status of read */
+    void *buffer,
+    int size
+)
 {
 	struct	LINE	*Line;
 	const unsigned char	*q = NULL;
@@ -282,10 +280,8 @@ void		*buffer;
  | ACTIVE state and this is not a repetitive error.
  | Called from Input_arrived() when the input routine returns error.
  */
-static void
-input_read_error(Index, status, Line)
-const int	Index, status;
-struct LINE	*Line;
+static void 
+input_read_error (const int Index, const int status, struct LINE *Line)
 {
 	logger(1, "PROTOCOL: Read error, on line %s, status=%d\n", 
 	       Line->HostName, status);
@@ -315,9 +311,8 @@ struct LINE	*Line;
  | Handle received NAK. Check the error count, if it is still small,
  | retransmit the last sent buffer.
  */
-static void
-handle_nak(Index)
-const int	Index;
+static void 
+handle_nak (const int Index)
 {
 	struct	LINE	*Line;
 
@@ -359,9 +354,8 @@ const int	Index;
  | any other place, restart the channel, since the other party is also
  | starting.
  */
-static void
-handle_enq(Index)
-const int	Index;
+static void 
+handle_enq (const int Index)
 {
 	struct	LINE	*Line;
 
@@ -386,10 +380,11 @@ const int	Index;
  | The flag tells us whether this was an ACK block (EXPLICIT_ACK), or whether
  | we got a text block which is an implicit ack (IMPLICIT_ACK).
  */
-void
-handle_ack(Index, flag)
-const int	Index;
-const short	flag;	/* Is this an implicit or explicit ACK? */
+void 
+handle_ack (
+    const int Index,
+    int flag	/* Is this an implicit or explicit ACK? */
+)
 {
 	register struct	LINE	*Line;
 	register int	i, CurStream, Switches = 7;
@@ -772,10 +767,8 @@ const short	flag;	/* Is this an implicit or explicit ACK? */
  | Called from Handle_ack() when there are NMRs to send to other side. Try
  | blocking as much messages as you can and send them.
  */
-static void
-fill_message_buffer(Index, Line)
-const int	Index;
-struct LINE	*Line;
+static void 
+fill_message_buffer (const int Index, struct LINE *Line)
 {
 	struct	MESSAGE	*MessageEntry;	/* Messages' queue for the line */
 	unsigned char	buffer[MAX_BUF_SIZE];
@@ -820,10 +813,8 @@ struct LINE	*Line;
  | Returns 0 if not successfull (then a normal ACK should be sent) or 1 if
  | successfull (the request to init a stream will serve as an implicit ack).
  */
-static int
-request_to_send_file(Index, Line)
-const int	Index;
-struct LINE	*Line;
+static int 
+request_to_send_file (const int Index, struct LINE *Line)
 {
 	struct	QUEUE	*FileEntry;
 	unsigned char	buffer[4];	/* To send the request block */
@@ -902,11 +893,8 @@ struct LINE	*Line;
  | A text block was received. Look what text block it is, and process
  | accordingly.
  */
-static void
-handle_text_block(Index, Buffer, size)
-const int	Index;
-int		size;
-void	*Buffer;
+static void 
+handle_text_block (const int Index, void *Buffer, int size)
 {
 	int	SendAck;	/* Shall we treat this message as an
 					   implicit ack? */
@@ -1232,11 +1220,8 @@ void	*Buffer;
  | These records are uncompressed, thus can be handled as they are.
  | This function is called from Handle_text_block().
  */
-void
-income_signon(Index, Line, buffer)
-const int	Index;
-struct LINE	*Line;
-const unsigned char	*buffer;
+void 
+income_signon (const int Index, struct LINE *Line, const unsigned char *buffer)
 {
 	char		Aline[16];
 	register int	i;
@@ -1348,11 +1333,8 @@ const unsigned char	*buffer;
  | an output file, and if ok, confirm it. In all other cases, reject it.
  | Called by Handle_text_block().
  */
-static void
-income_file_request(Index, Line, StreamNumberP)
-const int	Index;
-struct	LINE	*Line;
-const unsigned char	*StreamNumberP;
+static void 
+income_file_request (const int Index, struct LINE *Line, const unsigned char *StreamNumberP)
 {
 	int	DecimalStreamNumber;	/* the stream number in the range 0-7*/
 
@@ -1441,9 +1423,8 @@ const unsigned char	*StreamNumberP;
  | Send the signon record. The flag tells whether this is the initial or
  | a response signon.
  */
-static void
-send_signon(Index, flag)
-const int	Index, flag;
+static void 
+send_signon (const int Index, const int flag)
 {
 	if (flag == INITIAL_SIGNON) {
 	  logger(3, "PROTOCOL: Sending initial signon record.\n");
@@ -1493,9 +1474,8 @@ static char *states[] = {
   "INACTIVE", "SIGNOFF", "DRAIN", "ACTIVE", "ACTIVE",
   "ACTIVE", "LISTEN", "RETRYING", "TCP-SYNC" };
 
-static void
-inform_users_about_line(Index, PreviousState)
-const int	Index, PreviousState;
+static void 
+inform_users_about_line (const int Index, const int PreviousState)
 {
 	char	From[20], line[LINESIZE];
 	int	size, i;

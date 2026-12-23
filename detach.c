@@ -25,8 +25,8 @@
 
 
 
-void
-detach()
+void 
+detach (void)
 {
 	/*
 	 * If launched by init (process 1), there's no need to detach.
@@ -130,8 +130,8 @@ out:
 #define	NOFILE 20
 #endif	/* NOFILE */
 
-int
-getdtablesize()
+int 
+getdtablesize (void)
 {
 	return NOFILE;
 }

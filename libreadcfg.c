@@ -41,8 +41,8 @@ int LuserUidLevel = 1;	/* Only root can fake sender... */
 char USER_EXITS[256]	= "";	/* File of user exits		*/
 
 
-int
-read_configuration()
+int 
+read_configuration (void)
 {
 	FILE	*fd;
 	char	line[LINESIZE], KeyWord[80], param1[80],
@@ -166,10 +166,7 @@ read_configuration()
 
    ---------------------------------------------------------------- */
 
-static char *ReadNoncommentLine( fil,buf,bufsiz )
-     FILE **fil;
-     char *buf;
-     const int bufsiz;
+static char *ReadNoncommentLine (FILE **fil, char *buf, const int bufsiz)
 {
 	char *s;
 
@@ -187,9 +184,8 @@ static char *ReadNoncommentLine( fil,buf,bufsiz )
 	return NULL;
 }
 
-int
-read_exit_config( path )
-     const char *path;
+int 
+read_exit_config (const char *path)
 {
 	char	line[250]; /* Just something long... */
 	char	key[60]; /* Should be enough */

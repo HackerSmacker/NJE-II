@@ -7,10 +7,8 @@
 #include "ebcdic.h"
 
 
-int
-main(argc,argv)
-int argc;
-char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	int i, c;
 	for (i=0; i < 256; ++i)

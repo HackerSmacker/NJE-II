@@ -59,11 +59,10 @@ struct Commands {
 	  { "", 0 }
 	};
 
-extern void process_cmd();
-extern void show_help();
-extern int parse_command();
-extern void command();
-
+extern int process_cmd(char *line);
+extern void show_help(void);
+extern int parse_command(char* line);
+extern int command(int cmd, int value, char *string, int param);
 
 char LOCAL_NAME   [10];
 char BITNET_QUEUE [80];
@@ -72,10 +71,8 @@ char LOG_FILE     [80] = "-";
 int LogLevel = 1;
 FILE *LogFd = NULL;
 
-int
-main(cc, vv)
-int	cc;
-char	**vv;
+int 
+main (int cc, char **vv)
 {
 	char	line[LINESIZE];
 	int	i;
@@ -86,7 +83,7 @@ char	**vv;
 	  while (!feof(stdin) && !ferror(stdin)) {
 	    printf("NJE-CP> ");
 	    if (fgets(line, sizeof line, stdin) == NULL)
-	      exit(0);
+	      return 0;
 	    process_cmd(line);
 	  }
 	} else {
@@ -97,19 +94,18 @@ char	**vv;
 	  }
 	  process_cmd(line);
 	}
-	exit(0);
+	return 0;
 }
 
-void
-process_cmd(line)
-char	*line;
+int 
+process_cmd (char *line)
 {
 	char	*p, KeyWord[80], param1[80], param2[80], param3[80];
 	char	TempStr[160];
 	int	i, NumParams, cmd;
 
 	if ((p = strchr(line, '\n')) != NULL) *p = '\0';
-	if (*line == '\0') return;	/* Null command */
+	if (*line == '\0') return 0;	/* Null command */
 	*param1 = 0;
 	*param2 = 0;
 	*param3 = 0;
@@ -127,10 +123,10 @@ char	*line;
 		break;
 	      }
 	      if (strncasecmp(param1, "LINE", 4) == 0)
-		command(CMD_SHOW_LINES);
+		command(CMD_SHOW_LINES, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "QUEUE", 5) == 0)
-		  command(CMD_SHOW_QUEUE);
+		  command(CMD_SHOW_QUEUE, 0, NULL, 0);
 		else
 		  printf("Illegal SHOW command\n");
 	      break;
@@ -141,7 +137,7 @@ char	*line;
 	      }
 	      sscanf(param2, "%d", &i);
 	      if (strncasecmp(param1, "LINE", 4) == 0)
-		command(CMD_START_LINE, i);
+		command(CMD_START_LINE, i, NULL, 0);
 	      else
 		printf("Illegal START command\n");
 	      break;
@@ -160,9 +156,9 @@ char	*line;
 		break;
 	      }
 	      if (cmd == Force)
-		command(CMD_FORCE_LINE, i);
+		command(CMD_FORCE_LINE, i, NULL, 0);
 	      else
-		command(CMD_STOP_LINE, i);
+		command(CMD_STOP_LINE, i, NULL, 0);
 	      break;
 	  case Gone:
 	  case Ungone:
@@ -172,13 +168,13 @@ char	*line;
 		  break;
 		}
 		sprintf(line, "%s %s", param1, param2);
-		command(CMD_GONE_ADD_UCP, 0, line);
+		command(CMD_GONE_ADD_UCP, 0, line, 0);
 	      } else {
 		if (NumParams != 2) {
 		  printf("Illegal GONE command\n");
 		  break;
 		}
-		command(CMD_GONE_DEL_UCP, 0, param1);
+		command(CMD_GONE_DEL_UCP, 0, param1, 0);
 	      }
 	      break;
 	  case Queue:
@@ -195,10 +191,10 @@ char	*line;
 	      break;
 	  case Shut:
 	      if (NumParams == 1)	/* Shutdown normally */
-		command(CMD_SHUTDOWN);
+		command(CMD_SHUTDOWN, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "ABORT", 5) == 0)
-		  command(CMD_SHUTDOWN_ABRT);
+		  command(CMD_SHUTDOWN_ABRT, 0, NULL, 0);
 		else
 		  printf("Illegal SHUT command\n");
 	      break;
@@ -208,7 +204,7 @@ char	*line;
 		break;
 	      }
 	      if (strncasecmp(param1, "DUMP", 4) == 0)
-		command(CMD_DEBUG_DUMP);
+		command(CMD_DEBUG_DUMP, 0, NULL, 0);
 	      else
 		if (strncasecmp(param1, "RESCAN", 6) == 0)
 		  command(CMD_DEBUG_RESCAN,0,param2,0);
@@ -237,7 +233,7 @@ char	*line;
 		break;
 	      }
 	      sscanf(param1, "%d", &i);
-	      command(CMD_LOGLEVEL, i);
+	      command(CMD_LOGLEVEL, i, NULL, 0);
 	      break;
 	  case Route:
 	      if (NumParams != 4) {
@@ -255,10 +251,11 @@ char	*line;
 	      printf("Illegal command '%s'. Type HELP\n", line);
 	      break;
 	}
+	return 0;
 }
 
-void
-show_help()
+void 
+show_help (void)
 {
 	printf("   HELP  - Show this message\n");
 	printf("   SHOW LINE/QUEUE - Show lines or queue status\n");
@@ -288,14 +285,9 @@ show_help()
  | Send the command. The command is in CMD, a numeric value (if needed) is in
  | VALUE, and a string value (if needed) is in STRING.
  */
-void
-command(cmd, value, string, param)
-int	cmd, value, param;
-char	*string;
+int 
+command (int cmd, int value, char *string, int param)
 {
-#ifdef VMS
-	struct	DESC	MailBoxDesc;
-#endif
 	char	line[LINESIZE];
 	long	size;
 
@@ -335,14 +327,13 @@ char	*string;
 		break;
 	}
 
-	send_cmd_msg(line, size, 0); /* Must be ONLINE! */
+	return send_cmd_msg(line, size, 0); /* Must be ONLINE! */
 }
 
 
 
-int
-parse_command(line)
-char	*line;
+int 
+parse_command (char *line)
 {
 	int	i;
 

@@ -49,8 +49,8 @@ EXTERNAL int	LogLevel;
 
 /*============================ SHOW-LINES ==============================*/
 
-char *StreamStateStr(state)
-StreamStates state;
+char *
+StreamStateStr (const StreamStates state)
 {
 	switch (state) {
 	  case S_INACTIVE:
@@ -84,8 +84,8 @@ StreamStates state;
 }
 
 
-static char *linestate2string(state,sockpend)
-int state, sockpend;
+static char *
+linestate2string (int state, int sockpend)
 {
 	static char bugbuf[10];
 	switch (state) {
@@ -115,9 +115,8 @@ int state, sockpend;
 	  }
 }
 
-static char *linetypedev2string(type,device)
-int type;
-char *device;
+static char *
+linetypedev2string (int type, char *device)
 {
 	static char line[60];
 	switch (type) {
@@ -154,9 +153,11 @@ char *device;
 /*
  | Send the lines status to the user.
  */
-void show_lines_status(to,infoprint)
-const char	*to;	/* User@Node */
-int infoprint;
+void 
+show_lines_status (
+    const char *to,	/* User@Node */
+    int infoprint
+)
 {
 	int	i, j;
 	char	line[LINESIZE],
@@ -337,9 +338,10 @@ int infoprint;
 /*
  | Send the lines statistics to the user.
  */
-void
-show_lines_stats(to)
-const char	*to;	/* User@Node */
+void 
+show_lines_stats (
+    const char *to	/* User@Node */
+)
 {
 	int	i;
 	char	line[LINESIZE],
@@ -387,8 +389,8 @@ const char	*to;	/* User@Node */
  | passive ends. When a connection will be received, the VMnet control record
  | will be used to locate the correct line.
  */
-void
-init_communication_lines()
+void 
+init_communication_lines (void)
 {
 	int	i, InitTcpPassive, InitDECnetPassive = 0, TcpType = 0;
 
@@ -446,9 +448,8 @@ init_communication_lines()
 }
 
 
-void
-abort_streams_and_requeue(Index)
-int Index;
+void 
+abort_streams_and_requeue (int Index)
 {
 	int i;
 	struct	LINE	*Line = &IoLines[Index];
@@ -494,9 +495,8 @@ int Index;
  | Reset various link state variables, make sure all open files
  | get closed, queue states get reset, etc..
  */
-void
-init_link_state(Index)
-const int Index;
+void 
+init_link_state (const int Index)
 {
 	struct	LINE	*Line;
 	register int	i;	/* Stream index */
@@ -563,9 +563,8 @@ const int Index;
 /*
  | Restart a line that is not active.
  */
-void
-restart_line(Index)
-const int Index;
+void 
+restart_line (const int Index)
 {
 	struct LINE *Line = &IoLines[Index];
 
@@ -650,9 +649,8 @@ const int Index;
  | appropriate routine. Also queue a timer request for it (our internal
  | timer, not the VMS one).
  */
-void
-queue_receive(Index)
-const int	Index;
+void 
+queue_receive (const int Index)
 {
 	struct	LINE	*Line;
 
@@ -759,10 +757,13 @@ const int	Index;
  | it), then the buffer is queued for later transmission if the line supports
  | it. The write AST routine will send it.
  */
-void
-send_data(Index, buffer, size, AddEnvelope)
-const int	Index, size, AddEnvelope;	/* Add the BCB+...? */
-const void	*buffer;
+void 
+send_data (
+    const int Index,
+    const void *buffer,
+    const int size,
+    const int AddEnvelope	/* Add the BCB+...? */
+)
 {
 	struct	LINE	*Line;
 	int	NewSize;
@@ -1008,12 +1009,8 @@ bug_check("IO: Overflowed XMIT_QUEUE");
  | final TTR, to allow blocking of more records. The caller routine will add
  | it.
  */
-static int
-add_VMnet_block(Line, flag, buffer, size, NewLine, BCBcount)
-const int	flag, size, BCBcount;
-struct LINE	*Line;
-const void	*buffer;
-void		*NewLine;
+static int 
+add_VMnet_block (struct LINE *Line, const int flag, const void *buffer, const int size, void *NewLine, const int BCBcount)
 {
 	struct	TTR	Ttr;
 	char		*ttr;
@@ -1055,9 +1052,8 @@ void		*NewLine;
 /*
  | Close the communication channel.
  */
-void
-close_line(Index)
-const int	Index;
+void 
+close_line (const int Index)
 {
 	IoLines[Index].flags &= ~F_SHUT_PENDING;	/* Clear the flag */
 
@@ -1097,8 +1093,8 @@ const int	Index;
 /*
  | Write the statistics, clear the counts and requeue the timer.
  */
-void
-compute_stats()
+void 
+compute_stats (void)
 {
 	int	i;
 	struct	LINE	*Line;
@@ -1149,8 +1145,8 @@ compute_stats()
 	queue_timer(T_STATS_INTERVAL, -1, T_STATS);
 }
 
-void
-vmnet_monitor()
+void 
+vmnet_monitor (void)
 {
 	struct LINE *Line = IoLines;
 	int i;
@@ -1188,9 +1184,8 @@ vmnet_monitor()
  | Loop over all lines. For each line, if the xmit or receive buffer size is
  | non-zero, dump it.
  */
-static void
-debug_dump_buffers(UserName)
-const char	*UserName;
+static void 
+debug_dump_buffers (const char *UserName)
 {
 	register int	i;
 	register struct LINE	*Line;
@@ -1222,9 +1217,8 @@ const char	*UserName;
  | then rescan the queue to queue again all files. This is done after files
  | are manually renamed to be queued to another link. [VMS explanation]
  */
-/*static*/ void
-debug_rescan_queue(UserName,opt)
-const char	*UserName, opt;
+/*static*/ void 
+debug_rescan_queue (const char *UserName, const char opt)
 {
 	register int	i;
 	register struct LINE	*Line;
@@ -1265,12 +1259,10 @@ const char	*UserName, opt;
 /*
  | Parse the command line received via the command mailbox/socket.
  */
-void
-parse_operator_command(line,length)
-unsigned char	*line;
-const int length;
+void 
+parse_operator_command (char *line, const int length)
 {
-	unsigned char	Faddress[SHORTLINE],	/* Sender for NMR messages */
+	char		Faddress[SHORTLINE],	/* Sender for NMR messages */
 			Taddress[SHORTLINE];	/* Receiver for NMR */
 	int	i = 0;
 
@@ -1323,7 +1315,7 @@ const int length;
 	      break;
 	  case CMD_QUEUE_FILE: 
 	      /* Compute the file's size in bytes: */
-	      i = ((line[1] << 8) + (line[2])) * 512;
+	      i = (((unsigned char)line[1] << 8) + (unsigned char)line[2]) * 512;
 	      queue_file(&line[3], i, NULL, NULL);
 	      break;
 	  case CMD_SEND_MESSAGE:	/* Get the parameters */
@@ -1351,16 +1343,16 @@ const int length;
 		  strcpy(&Taddress[i], LOCAL_NAME);
 		}
 		send_nmr(Faddress, Taddress,
-			 &line[line[1]], strlen(&line[line[1]]),
+			 &line[(unsigned char)line[1]], strlen(&line[(unsigned char)line[1]]),
 			 ASCII, CMD_MSG);
 	      }
 	      else
 		send_nmr(Faddress, Taddress,
-			 &line[line[1]], strlen(&line[line[1]]),
+			 &line[(unsigned char)line[1]], strlen(&line[(unsigned char)line[1]]),
 			 ASCII, CMD_CMD);
 	      break;
 	  case CMD_START_LINE:
-	      i = line[1];
+	      i = (unsigned char)line[1];
 	      if ((i >= 0) && (i < MAX_LINES) &&
 		 IoLines[i].HostName[0] != 0)
 		restart_line(i);

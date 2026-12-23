@@ -47,8 +47,8 @@ int LogLevel = 2;
 FILE *LogFd = NULL;
 
 extern	FILE	*dump_header __(( char const *path, const int debugdump, int *binary ));
-extern	void	debug_headers();
-extern	void	pad_to_size();
+extern	void	debug_headers(unsigned char const *buf, const int buflen);
+extern	void	pad_to_size(unsigned char *line, int cursize, int wantedsize, int padchar);
 extern	void	dump_punchline __((struct ndparam *ndp, unsigned char *buf, int len, int reclen, const int style));
 extern	void	dump_printmccline __((struct ndparam *ndp, unsigned char *buf, int len, int reclen, const int style));
 extern	void	dump_printasaline __((struct ndparam *ndp, unsigned char SRCB, unsigned char *buf, int len, int reclen, const int style));
@@ -61,10 +61,8 @@ char *pname = "<RECEIVE>";
 struct ndparam ndparam;	/* For NETDATA parser */
 
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	int debugdump = 0;
 	int dumpstyle = 1;	/* default style: ASCII output */
@@ -201,13 +199,8 @@ main(argc,argv)
 extern char FileName[], FileExt[];
 
 
-int
-dump_file(path,outpath,binary,dumpstyle,debugdump)
-     char const *path;
-     char const *outpath;
-     int binary;
-     const int dumpstyle;
-     const int debugdump;
+int 
+dump_file (char const *path, char const *outpath, int binary, const int dumpstyle, const int debugdump)
 {
 	unsigned char	line[1005];
 	FILE	*fd;
@@ -393,7 +386,7 @@ dump_file(path,outpath,binary,dumpstyle,debugdump)
 	}
 
 	if (debugdump) {
-	  debug_headers("\0\0\0\0\0\0\0\0",8);
+	  debug_headers((const unsigned char *)"\0\0\0\0\0\0\0\0",8);
 	  printf("\n%d records.\n",recs);
 	}
 
@@ -401,17 +394,16 @@ dump_file(path,outpath,binary,dumpstyle,debugdump)
 
 }
 
-void
-bug_check(string)
-char const      *string;
+void 
+bug_check (char const *string)
 {
 	fprintf(stderr, "RECEIVE: Bug check: %s\n", string);
         exit(0);
 }
 
 
-void
-usage()
+void 
+usage (void)
 {
 	fprintf(stderr,"%s:  [-d] [-b | -rawpun] filename\n",pname);
 	fprintf(stderr,"%s:  -a       output converted to ASCII (default).\n",pname);

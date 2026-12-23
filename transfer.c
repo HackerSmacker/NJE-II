@@ -30,18 +30,15 @@ FILE *LogFd  = NULL;
 
 /* ================================================================ */
 
-void
-transfer( transparency,path,Destin )
-     const int transparency;
-     const char *path; 
-	   char *Destin;
+void 
+transfer (const int transparency, const char *path, char *Destin)
 {
   
 	FILE	*TransferF;
 	char	ToA[80];
 	struct stat stats;
 /*	unsigned char ToUser[9],ToNode[9]; */
-	unsigned char buf[512]; /* longest NJE header is 257... */
+	char buf[512]; /* longest NJE header is 257... */
 	int	ebcdic = 0;
 	long	FmTpos = -1;
 	long	ToApos = -1;
@@ -136,10 +133,8 @@ transfer( transparency,path,Destin )
 
 /* ================================================================ */
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	const char *path;
 	char *Destin;

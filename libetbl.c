@@ -16,8 +16,8 @@ extern char DefaultEBCDICTBL[];
 
 int EtblAltered = 0;
 
-void
-read_etable()
+void 
+read_etable (void)
 {
 	char *etablep;
 	int fd;

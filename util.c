@@ -98,9 +98,8 @@
 /*
  | Return the code relative to the given keyword from the file's envelope.
  */
-int
-crack_header(line)
-const char	*line;
+int 
+crack_header (const char *line)
 {
 	char	temp[6];
 	struct hdrnames { int class; char name[8]; };
@@ -142,10 +141,7 @@ const char	*line;
 }
 
 int
-parse_envelope(infile,FileParams,assign_oid)
-FILE *infile;
-struct FILE_PARAMS *FileParams;
-const int assign_oid;
+parse_envelope (FILE *infile, struct FILE_PARAMS *FileParams, const int assign_oid)
 {
 	int	i;
 	register char	*p, *s;
@@ -373,11 +369,8 @@ const int assign_oid;
 /*
  | Add SCB's to the given string.
  */
-int
-compress_scb(InString, OutString, InSize)
-const void	*InString;
-void		*OutString;
-int	InSize;
+int 
+compress_scb (const void *InString, void *OutString, int InSize)
 {
 	register int	i, OutSize;
 	const unsigned char	*p;
@@ -410,14 +403,15 @@ int	InSize;
  | Get a string (first char is the first SCB) and convert it into a normal
  | string. Return the resulting string size.
  */
-int
-uncompress_scb(InString, OutString, InSize, OutSize, SizeConsumed)
-const void	*InString;
-void		*OutString;
-int		InSize;
-const int	OutSize;	/* Size of preallocated space for out string */
-int		*SizeConsumed;	/* How many characters we consumed from the
+int 
+uncompress_scb (
+    const void *InString,
+    void *OutString,
+    int InSize,
+    const int OutSize,	/* Size of preallocated space for out string */
+    int *SizeConsumed	/* How many characters we consumed from the
 				   input string */
+)
 {
 	register unsigned char	*q, SCB;
 	const unsigned char	*p;
@@ -489,11 +483,8 @@ int		*SizeConsumed;	/* How many characters we consumed from the
 	return -1;
 }
 
-void
-ASCII_TO_EBCDIC(INSTRING, OUTSTRING, LENGTH)
-const void *INSTRING;
-void *OUTSTRING;
-const int LENGTH;
+void 
+ASCII_TO_EBCDIC (const void *INSTRING, void *OUTSTRING, const int LENGTH)
 {
 	int TempVar;
 	unsigned char *op = OUTSTRING;
@@ -502,11 +493,8 @@ const int LENGTH;
 	  op[TempVar] = ASCII_EBCDIC[ ip[TempVar] ];
 }
 
-void
-EBCDIC_TO_ASCII(INSTRING, OUTSTRING, LENGTH)
-const void *INSTRING;
-void *OUTSTRING;
-const int LENGTH;
+void 
+EBCDIC_TO_ASCII (const void *INSTRING, void *OUTSTRING, const int LENGTH)
 {
 	int TempVar;
 	unsigned char *op = OUTSTRING;
@@ -515,10 +503,8 @@ const int LENGTH;
 	  op[TempVar] = EBCDIC_ASCII[ ip[TempVar] ];
 }
 
-void
-PAD_BLANKS(STRING, ORIG_SIZE, FINAL_SIZE)
-void *STRING;
-const int ORIG_SIZE, FINAL_SIZE;
+void 
+PAD_BLANKS (void *STRING, const int ORIG_SIZE, const int FINAL_SIZE)
 {
 	int TempVar;
 	unsigned char *s = (unsigned char *)STRING;
@@ -528,9 +514,8 @@ const int ORIG_SIZE, FINAL_SIZE;
 }
 
 #ifdef NEED_STRCASECMP
-int
-strcasecmp(a,b)
-const void *a, *b;
+int 
+strcasecmp (const void *a, const void *b)
 {
 	const unsigned char	*p, *q;
 
@@ -549,10 +534,8 @@ const void *a, *b;
 }
 #endif
 
-int
-despace(str,len)
-char *str;
-int len;
+int 
+despace (char *str, int len)
 {
 	if (*str == 0) return 0;
 	while (len > 0 && str[len-1] == ' ')
@@ -562,9 +545,8 @@ int len;
 }
 
 
-int32
-timevalsub(result,a,b)
-struct timeval *result,*a,*b;
+int32 
+timevalsub (struct timeval *result, struct timeval *a, struct timeval *b)
 {
 	result->tv_sec  = a->tv_sec  - b->tv_sec;
 	if ((result->tv_usec = a->tv_usec - b->tv_usec) < 0) {
@@ -574,9 +556,8 @@ struct timeval *result,*a,*b;
 	return result->tv_sec;
 }
 
-int32
-timevaladd(result,a,b)
-struct timeval *result,*a,*b;
+int32 
+timevaladd (struct timeval *result, struct timeval *a, struct timeval *b)
 {
 	result->tv_sec  = a->tv_sec  + b->tv_sec;
 	if ((result->tv_usec = a->tv_usec - b->tv_usec) >= 1000000L) {
@@ -599,15 +580,15 @@ struct spoolids {
 	short spoolid;
 };
 
-static int
-spoolid_compare(s1,s2)
-struct spoolids *s1, *s2;
+static int 
+spoolid_compare (const void *v1, const void *v2)
 {
-	return strcmp(s1->name,s2->name);
+	return strcmp(((const struct spoolids *)v1)->name, 
+		      ((const struct spoolids *)v2)->name);
 }
 
-static int
-fileid_db_open()
+static int 
+fileid_db_open (void)
 {
 	char path[LINESIZE];
 	sprintf(path,"%s/.spoolid.htdb",BITNET_QUEUE);
@@ -617,16 +598,16 @@ fileid_db_open()
 	return (SpoolidBT == NULL);
 }
 
-void
-fileid_db_close()
+void 
+fileid_db_close (void)
 {
 	/* Used when system gets a SIGHUP */
 	if (SpoolidBT != NULL) bintree_close(SpoolidBT);
 	SpoolidBT = NULL;
 }
 
-int
-get_send_fileid()
+int 
+get_send_fileid (void)
 {
 	static struct spoolids key = { "*NJE*", 0 };
 	struct spoolids *datp;
@@ -656,9 +637,8 @@ get_send_fileid()
 }
 
 
-int
-get_user_fileid(uname)
-const char *uname;
+int 
+get_user_fileid (const char *uname)
 {
 	struct spoolids key;
 	struct spoolids *datp;
@@ -692,10 +672,8 @@ const char *uname;
 
 /* Store the user-spoolid back, in case we had to pick another..
    this is for local spool storing */
-void
-set_user_fileid(uname,spoolid)
-const char *uname;
-const int spoolid;
+void 
+set_user_fileid (const char *uname, const int spoolid)
 {
 	struct spoolids key;
 	struct spoolids *datp;
@@ -722,8 +700,7 @@ const int spoolid;
 
 /* Report age -- in milliseconds  - as a STRING */
 char *
-MsecAgeStr(timeptr, ageptr)
-TIMETYPE *timeptr, *ageptr;
+MsecAgeStr (TIMETYPE *timeptr, TIMETYPE *ageptr)
 {
 	static char buf[20];
 	TIMETYPE age;
@@ -753,9 +730,7 @@ TIMETYPE *timeptr, *ageptr;
 }
 
 char *
-BytesPerSecStr(bytecount,deltatimep)
-	long bytecount;
-	TIMETYPE  *deltatimep;
+BytesPerSecStr (long bytecount, TIMETYPE *deltatimep)
 {
 	static char buf[20];
 #ifndef NO_GETTIMEOFDAY

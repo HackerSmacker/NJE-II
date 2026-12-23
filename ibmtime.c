@@ -21,9 +21,8 @@
  | The lower longword is zeroed.
  */
 
-void
-ibm_time(QuadWord)
-u_int32	*QuadWord;
+void 
+ibm_time (u_int32 *QuadWord)
 {
 	QuadWord[0] = htonl((u_int32) (((float)time(0) / BIT_32_SEC) +
 				       IBM_TIME_ORIGIN));
@@ -31,9 +30,8 @@ u_int32	*QuadWord;
 }
 
 /* Return UNIX time from given IBM time.. [mea] */
-time_t
-ibmtime2unixtime(QuadWord)
-const u_int32 *QuadWord;
+time_t 
+ibmtime2unixtime (const u_int32 *QuadWord)
 {
 	u_int32 t = (u_int32)((float)(ntohl(QuadWord[0])
 			      - (u_int32)IBM_TIME_ORIGIN)

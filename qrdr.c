@@ -53,15 +53,15 @@ struct namedate {
 	time_t	mtime;
 };
 
-static int cmpnamedate(p1,p2)
-const struct namedate *p1, *p2;
+static int 
+cmpnamedate (const void *v1, const void *v2)
 {
+  const struct namedate *p1 = v1, *p2 = v2;
   return (p1->mtime) - (p2->mtime);
 }
 
-static int
-study_dir(dirpath)
-char *dirpath;
+static int 
+study_dir (char *dirpath)
 {
 	DIR	*dirfile;
 	DIRENTTYPE *dirp;
@@ -115,7 +115,7 @@ char *dirpath;
 	}
 	if (entrycount > 0) {
 	  int i;
-	  qsort(namedates,entrycount,sizeof(struct namedate),cmpnamedate);
+	  qsort(namedates,entrycount,sizeof(struct namedate), cmpnamedate);
 	  for (i = 0; i < entrycount; ++i) {
 	    rc |= dump_header(namedates[i].name, dirpath, namedates[i].mtime);
 	    free(namedates[i].name);
@@ -134,10 +134,8 @@ char *dirpath;
 }
 
 
-int
-main(argc,argv)
-     int argc;
-     char *argv[];
+int 
+main (int argc, char *argv[])
 {
 	struct passwd *passwdent;
 	char *p;
@@ -280,10 +278,8 @@ main(argc,argv)
 	return 0;
 }
 
-void
-Type2Str(type,str)
-     const int type;
-     char *str;
+void 
+Type2Str (const int type, char *str)
 {
 	if (type & F_PRINT)
 	  strcpy(str,"PRT");
@@ -299,11 +295,8 @@ static	unsigned char CORNELLCARD[8] =
 static  unsigned char VMSDUMP[12] =
 	{ 0xFF,0x0D,0x00,'V','M','S','D','U','M','P',' ','V' };
 
-int
-dump_header(path,dirpath,mtime)
-     char const *path;
-     char const *dirpath;
-     const time_t mtime;
+int 
+dump_header (char const *path, char const *dirpath, const time_t mtime)
 {
 	int	rc;
 	char	FileName[20], FileExt[20], From[20], To[20], Class;
@@ -417,16 +410,15 @@ dump_header(path,dirpath,mtime)
 	return 0;
 }
 
-void
-bug_check(str)
-     char const *str;
+void 
+bug_check (char const *str)
 {
 	logger(1,"QRDR: BUG_CHECK: %s",str);
 	exit(100);
 }
 
-void
-usage()
+void 
+usage (void)
 {
 	fprintf(stderr,"\
 QRDR:  Query FUNET-NJE readers and/or files in it.\n\

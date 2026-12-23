@@ -115,10 +115,8 @@ unsigned char cones[256] =
  | If there are two DLE's in a sequence, remove one (the first is for
  | transparency) and reduce the buffer size by one.
  */
-int
-check_crc(buffer, size)
-void	*buffer;
-int	*size;
+int 
+check_crc (void *buffer, int *size)
 {
 	unsigned char	c;
 	unsigned char *p, *q;
@@ -177,10 +175,8 @@ int	*size;
  | If there are two DLE's in a sequence, remove one (the first is for
  | transparency) and reduce the buffer size by one.
  */
-int
-remove_dles(buffer, size)
-void	*buffer;
-int	*size;
+int 
+remove_dles (void *buffer, int *size)
 {
 	unsigned char	c, *p, *q;
 	register int	DleFound, AccumulatedSize;
@@ -222,11 +218,8 @@ int	*size;
  | This function does not check whether there is enough place in the output
  | buffer.
  */
-int
-add_bcb_crc(Index, buffer, size, NewLine, BCBcount)
-const void	*buffer;
-      void	*NewLine;
-const int	Index, size, BCBcount;
+int 
+add_bcb_crc (const int Index, const void *buffer, const int size, void *NewLine, const int BCBcount)
 {
 	unsigned char	*p, c;
 	const unsigned char *q;
@@ -292,11 +285,8 @@ const int	Index, size, BCBcount;
  | This function does not check whether there is enough place in the output
  | buffer.
  */
-int
-add_bcb(Index, buffer, size, NewLine, BCBcount)
-const void	*buffer;
-      void	*NewLine;
-const int	Index, size, BCBcount;
+int 
+add_bcb (const int Index, const void *buffer, const int size, void *NewLine, const int BCBcount)
 {
 	unsigned char	*p, c;
 	const unsigned char *q;

@@ -11,12 +11,10 @@
 #include "prototypes.h"
 #include "clientutils.h"
 
-int
-submit_file(FileName, FileSize)
-const char	*FileName;
-int	FileSize;
+int 
+submit_file (const char *FileName, int FileSize)
 {
-	unsigned char	line[512];
+	char	line[512];
 	long	size;
 
 	FileSize /= 512; /* system will multiply it again.. */
